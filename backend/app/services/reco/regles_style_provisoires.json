@@ -1,0 +1,301 @@
+{
+ "version": "0.1-brouillon",
+ "statut": "PROVISOIRE : brouillon écrit par un agent, À FAIRE VALIDER PAR UNE STYLISTE (idéalement camerounaise) avant toute mise en ligne. Ce sont des préférences de style, jamais des jugements sur le corps. Que des bonus : aucun modèle n'est pénalisé à cause du corps.",
+ "indicateurs": {
+  "note": "Seuils = quantiles ANSUR II (militaires des États-Unis) : point de départ seulement, à recalibrer sur les mesures collectées au Cameroun. 'bas' : le degré passe de 0 (au 33e centile) à 1 (au 20e). 'haut' : de 0 (au 67e) à 1 (au 80e).",
+  "female": {
+   "equilibre": {
+    "calcul": "poitrine / bassin",
+    "p20": 0.884,
+    "p33": 0.901,
+    "p67": 0.947,
+    "p80": 0.972,
+    "bas": "hanches_dominantes",
+    "haut": "buste_dominant"
+   },
+   "taille": {
+    "calcul": "taille / moyenne(poitrine, bassin)",
+    "p20": 0.828,
+    "p33": 0.848,
+    "p67": 0.894,
+    "p80": 0.918,
+    "bas": "taille_dessinee",
+    "haut": "taille_droite"
+   },
+   "stature": {
+    "calcul": "stature (cm)",
+    "p20": 157.5,
+    "p33": 160.0,
+    "p67": 165.6,
+    "p80": 168.1,
+    "bas": "petite_stature",
+    "haut": "grande_stature"
+   },
+   "jambes": {
+    "calcul": "entrejambe / stature",
+    "p20": 0.468,
+    "p33": 0.473,
+    "p67": 0.487,
+    "p80": 0.493,
+    "bas": "buste_long",
+    "haut": "jambes_longues"
+   },
+   "carrure": {
+    "calcul": "largeur d'épaules / bassin",
+    "p20": 0.337,
+    "p33": 0.348,
+    "p67": 0.371,
+    "p80": 0.381,
+    "bas": "epaules_fines",
+    "haut": "epaules_larges",
+    "actif": false
+   }
+  },
+  "male": {
+   "equilibre": {
+    "calcul": "poitrine / bassin",
+    "p20": 0.999,
+    "p33": 1.018,
+    "p67": 1.058,
+    "p80": 1.078,
+    "bas": "hanches_dominantes",
+    "haut": "buste_dominant"
+   },
+   "taille": {
+    "calcul": "taille / moyenne(poitrine, bassin)",
+    "p20": 0.857,
+    "p33": 0.878,
+    "p67": 0.926,
+    "p80": 0.947,
+    "bas": "taille_dessinee",
+    "haut": "taille_droite"
+   },
+   "stature": {
+    "calcul": "stature (cm)",
+    "p20": 169.9,
+    "p33": 172.6,
+    "p67": 178.5,
+    "p80": 181.3,
+    "bas": "petite_stature",
+    "haut": "grande_stature"
+   },
+   "jambes": {
+    "calcul": "entrejambe / stature",
+    "p20": 0.47,
+    "p33": 0.475,
+    "p67": 0.487,
+    "p80": 0.493,
+    "bas": "buste_long",
+    "haut": "jambes_longues"
+   },
+   "carrure": {
+    "calcul": "largeur d'épaules / bassin",
+    "p20": 0.387,
+    "p33": 0.397,
+    "p67": 0.42,
+    "p80": 0.433,
+    "bas": "epaules_fines",
+    "haut": "epaules_larges",
+    "actif": false
+   }
+  },
+  "note_carrure": "Désactivé : ANSUR mesure la largeur d'épaules en ligne droite, nos mesures passent par le dos (plus longues). À recalibrer avant d'activer."
+ },
+ "regles": [
+  {
+   "id": "F1",
+   "genre": "female",
+   "si": "hanches_dominantes",
+   "alors": {
+    "coupe": [
+     "a_line",
+     "flared"
+    ]
+   },
+   "bonus": 0.6,
+   "phrase": "Coupe évasée : de l'aisance et du mouvement en bas"
+  },
+  {
+   "id": "F2",
+   "genre": "female",
+   "si": "hanches_dominantes",
+   "alors": {
+    "manches_style": [
+     "puffed",
+     "ruffled"
+    ],
+    "encolure": [
+     "boat",
+     "square"
+    ]
+   },
+   "bonus": 0.4,
+   "phrase": "Des détails sur le haut qui répondent joliment au bas"
+  },
+  {
+   "id": "F3",
+   "genre": "female",
+   "si": "buste_dominant",
+   "alors": {
+    "coupe": [
+     "a_line",
+     "flared",
+     "tiered"
+    ]
+   },
+   "bonus": 0.5,
+   "phrase": "Du volume en bas pour une ligne harmonieuse"
+  },
+  {
+   "id": "F4",
+   "genre": "female",
+   "si": "buste_dominant",
+   "alors": {
+    "encolure": [
+     "v"
+    ]
+   },
+   "bonus": 0.4,
+   "phrase": "Encolure en V, une ligne nette et légère"
+  },
+  {
+   "id": "F5",
+   "genre": "female",
+   "si": "taille_dessinee",
+   "alors": {
+    "taille": [
+     "fitted_waist",
+     "belt"
+    ]
+   },
+   "bonus": 0.6,
+   "phrase": "La taille marquée suit bien vos mesures"
+  },
+  {
+   "id": "F6",
+   "genre": "female",
+   "si": "taille_droite",
+   "alors": {
+    "coupe": [
+     "straight",
+     "loose",
+     "a_line"
+    ]
+   },
+   "bonus": 0.5,
+   "phrase": "Un tombé fluide, confortable à la taille"
+  },
+  {
+   "id": "F7",
+   "genre": "female",
+   "si": "petite_stature",
+   "alors": {
+    "longueur": [
+     "knee",
+     "midi"
+    ]
+   },
+   "bonus": 0.4,
+   "phrase": "Une longueur bien proportionnée à votre taille"
+  },
+  {
+   "id": "F8",
+   "genre": "female",
+   "si": "grande_stature",
+   "alors": {
+    "longueur": [
+     "ankle",
+     "floor"
+    ],
+    "coupe": [
+     "tiered"
+    ]
+   },
+   "bonus": 0.4,
+   "phrase": "Les grandes longueurs vous vont bien"
+  },
+  {
+   "id": "F9",
+   "genre": "female",
+   "si": "buste_long",
+   "alors": {
+    "taille": [
+     "fitted_waist",
+     "belt"
+    ]
+   },
+   "bonus": 0.3,
+   "phrase": "Une taille placée qui rythme la silhouette"
+  },
+  {
+   "id": "H1",
+   "genre": "male",
+   "si": "buste_dominant",
+   "alors": {
+    "coupe": [
+     "straight"
+    ],
+    "encolure": [
+     "slit",
+     "mandarin_collar"
+    ]
+   },
+   "bonus": 0.4,
+   "phrase": "Coupe droite, une ligne nette qui accompagne la carrure"
+  },
+  {
+   "id": "H2",
+   "genre": "male",
+   "si": "taille_dessinee",
+   "alors": {
+    "coupe": [
+     "fitted",
+     "straight"
+    ]
+   },
+   "bonus": 0.4,
+   "phrase": "Une coupe près du corps qui suit vos mesures"
+  },
+  {
+   "id": "H3",
+   "genre": "male",
+   "si": "taille_droite",
+   "alors": {
+    "coupe": [
+     "straight",
+     "loose"
+    ]
+   },
+   "bonus": 0.5,
+   "phrase": "Un tombé droit et confortable"
+  },
+  {
+   "id": "H4",
+   "genre": "male",
+   "si": "petite_stature",
+   "alors": {
+    "longueur": [
+     "hip",
+     "thigh"
+    ]
+   },
+   "bonus": 0.4,
+   "phrase": "Une longueur bien proportionnée à votre taille"
+  },
+  {
+   "id": "H5",
+   "genre": "male",
+   "si": "grande_stature",
+   "alors": {
+    "longueur": [
+     "knee",
+     "ankle",
+     "floor"
+    ]
+   },
+   "bonus": 0.4,
+   "phrase": "Les grandes longueurs vous vont bien"
+  }
+ ],
+ "notes_vocabulaire": "Les familles de 'alors' sont celles de la fiche rangée par le serveur : coupe (a_line, flared, straight, loose, fitted, tiered), longueur (hip, thigh, knee, midi, ankle, floor), taille (fitted_waist, belt, ...), encolure, manches_style (ruffled, puffed, ...)."
+}

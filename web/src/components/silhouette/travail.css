@@ -1,0 +1,314 @@
+/* ============================================================================
+   Écran de travail « mesures sur la silhouette » (MesuresTravail.tsx).
+   Maquette M3 v2 validée : un seul écran, la silhouette ne bouge pas, seule la
+   liste défile. Couleurs = jetons de l'application (clair et sombre) ; le papier
+   de la fiche atelier est blanc quel que soit le thème (elle s'imprime).
+   Les traits, pastilles et numéros réutilisent les classes `msil*` de silhouette.css.
+   ========================================================================= */
+
+/* Page tailleur : un peu plus large pour tenir silhouette + liste côte à côte sur ordinateur. */
+.tPage.mtPage { max-width: 1120px; gap: 8px; }
+.container.mtPage { max-width: 1120px; }
+.mtSuite { margin-top: 8px; }
+/* page cliente : le conteneur ajoute sa propre marge haute (16 px) */
+.container.mtPage .mtRacine { --mt-bas: 40px; }
+.mtPage .mtRacine { margin-top: 4px; }
+
+/* Pendant le travail sur les mesures, la barre d'onglets du bas cède la place à l'action :
+   l'écran de travail et la barre Accepter / Refuser reprennent tout le bas du téléphone. */
+@media (max-width: 1023.98px) {
+  .shell:has(.mtRacine, .mtEcranPlein) { --tabbar-h: 0px; }
+  .shell:has(.mtRacine, .mtEcranPlein) [data-mobile-nav] { display: none; }
+}
+
+.mtRacine {
+  --mt-bas: 20px;
+  container-type: inline-size;
+  /* 100dvh - en-tête de page (56) - marges - barre d'action quand il y en a une (≈ 113) */
+  height: calc(100dvh - var(--header-h, 56px) - var(--mt-bas));
+  min-height: 520px;
+}
+.mtRacine.mtAvecBarre { --mt-bas: 134px; }
+
+.mtApp {
+  display: grid; gap: 8px; height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  grid-template-areas: "tete" "sil" "zones" "liste";
+}
+.mtApp.mtAvecAlerte {
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  grid-template-areas: "tete" "sil" "zones" "alerte" "liste";
+}
+
+/* Sans silhouette (saisie au mètre, partage des valeurs seules) : une colonne, hauteur libre. */
+.mtRacine.mtSansSil { height: auto; min-height: 0; }
+.mtRacine.mtSansSil .mtApp { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "tete" "zones" "liste"; }
+.mtRacine.mtSansSil .mtApp.mtAvecAlerte { grid-template-areas: "tete" "zones" "alerte" "liste"; }
+
+/* --- en-tête : une ligne ---------------------------------------------------- */
+.mtTete { grid-area: tete; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 46px; }
+.mtMeta { margin: 0; font-size: 14px; color: var(--text-secondary); min-width: 0; }
+.mtBtnFiche {
+  flex: none; min-height: var(--touch-min, 44px); padding: 0 12px; gap: 8px;
+  display: inline-flex; align-items: center;
+  border-radius: var(--radius-button); border: 1px solid var(--border);
+  background: var(--surface); color: var(--indigo-text); font: inherit; font-weight: 600; font-size: 14px; cursor: pointer;
+}
+
+/* --- silhouette ------------------------------------------------------------- */
+.mtSil {
+  grid-area: sil; position: relative; display: flex; flex-direction: column; min-height: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+}
+.mtFigure {
+  position: relative; flex: none; width: 100%; overflow: hidden;
+  /* 32 % de la hauteur d'écran ; plus bas sur les écrans courts pour garder 3 lignes entières */
+  height: clamp(200px, 32dvh, 430px);
+}
+@media (max-height: 820px) { .mtFigure { height: clamp(170px, 28dvh, 430px); } }
+.mtSvg { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.mtSeul .msilTrait { stroke-width: 5.5px; }
+.mtSeul .msilNf .msilTrait { stroke-width: 4.5px; stroke-dasharray: 3 7; }
+.mtMuet { pointer-events: none; cursor: default; }
+.mtSynth { position: absolute; left: 10px; top: 6px; z-index: 1; font-size: 11px; line-height: 1.2; color: var(--text-secondary); }
+.mtVide { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font-size: 13px; color: var(--text-secondary); }
+.mtValFond { fill: var(--surface); stroke: var(--msil-c); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.mtValNf { stroke-dasharray: 4 3; }
+.mtValTxt { fill: var(--indigo-text); font-weight: 800; font-family: var(--font-body, inherit); }
+
+.mtCtrl { display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 2px 6px 6px; }
+.mtNav {
+  flex: none; width: 52px; height: 48px; border-radius: 24px; border: 0; cursor: pointer;
+  background: var(--violet-tint); color: var(--violet-text);
+  display: grid; place-items: center;
+}
+.mtNav:active { transform: scale(.96); }
+.mtVues { display: flex; }
+.mtVueBtn {
+  min-height: var(--touch-min, 44px); min-width: 48px; padding: 0 6px;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent;
+  color: var(--text-secondary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.mtVueBtn[aria-pressed="true"] { color: var(--violet-text); border-bottom-color: var(--violet-vivid); }
+.mtAideBtn {
+  flex: none; width: var(--touch-min, 44px); height: var(--touch-min, 44px); border-radius: 50%;
+  border: 1px solid var(--border); background: transparent; color: var(--text-secondary);
+  font: inherit; font-size: 18px; font-weight: 700; cursor: pointer;
+}
+.mtAideBtn[aria-expanded="true"] { background: var(--violet-tint); color: var(--violet-text); border-color: transparent; }
+.mtAide {
+  position: absolute; left: 8px; right: 8px; bottom: 60px; z-index: 5;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow); padding: 12px; font-size: 14px; display: grid; gap: 6px;
+}
+.mtAide p { margin: 0; color: var(--indigo-text); }
+
+.mtNav:focus-visible, .mtVueBtn:focus-visible, .mtAideBtn:focus-visible, .mtBtnFiche:focus-visible,
+.mtZoneBtn:focus-visible, .mtAlerte:focus-visible, .mtLigne:focus-visible, .mtBtn:focus-visible,
+.mtBarre button:focus-visible, .mtBarre input:focus-visible, .mtBarre textarea:focus-visible {
+  outline: 2px solid var(--violet-vivid); outline-offset: 2px;
+}
+
+/* --- zones : le nom seul, un point si une mesure est à reprendre ------------ */
+.mtZones {
+  grid-area: zones; display: grid; grid-template-columns: repeat(var(--mt-nz, 4), minmax(0, 1fr)); gap: 4px;
+  background: var(--bg-alt); padding: 3px; border-radius: var(--radius-button);
+}
+.mtZoneBtn {
+  position: relative; min-height: var(--touch-min, 44px); padding: 0 4px; border: 0; border-radius: 9px;
+  background: transparent; color: var(--text-secondary); font: inherit; font-weight: 700; font-size: 15px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; line-height: 1.15;
+}
+.mtZoneBtn[aria-pressed="true"] { background: var(--violet-solid); color: var(--on-violet, #fff); }
+.mtPt { position: absolute; top: 6px; right: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--pending); box-shadow: 0 0 0 2px var(--bg-alt); }
+/* sur fond violet, le point doit rester clair dans les deux thèmes : couleur fixe */
+.mtZoneBtn[aria-pressed="true"] .mtPt { background: #fde68a; box-shadow: none; }
+
+/* --- une seule ligne d'alerte ----------------------------------------------- */
+.mtAlerte {
+  grid-area: alerte; display: flex; align-items: center; gap: 8px; width: 100%;
+  min-height: var(--touch-min, 44px); padding: 0 10px; text-align: left; cursor: pointer;
+  background: var(--warn-bg); color: var(--indigo-text);
+  border: 1px solid color-mix(in oklab, var(--pending) 35%, transparent);
+  border-radius: var(--radius-button); font: inherit; font-size: 15px; font-weight: 600;
+}
+.mtIco, .mtExc {
+  flex: none; display: inline-grid; place-items: center; border-radius: 50%; font-style: normal;
+  background: var(--pending); color: var(--bg); font-weight: 800;
+}
+.mtIco { width: 24px; height: 24px; font-size: 14px; }
+.mtExc { width: 18px; height: 18px; font-size: 12px; }
+.mtTxt { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* --- liste : 8 lignes au plus, une ligne de texte chacune ------------------- */
+.mtListe { grid-area: liste; position: relative; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px; margin: -2px; }
+.mtLignes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.mtLigne {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  width: 100%; min-height: 48px; padding: 2px 10px; text-align: left;
+  background: var(--bg-alt); color: var(--indigo-text);
+  border: 2px solid transparent; border-radius: var(--radius-button); font: inherit; cursor: pointer;
+}
+.mtNum {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; flex: none;
+  background: var(--surface); border: 2px solid var(--msil-c); font-size: 13px; font-weight: 700;
+  font-variant-numeric: lining-nums;
+}
+.mtNom { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mtVal { font-weight: 700; font-size: 16px; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; text-align: right; }
+.mtNf .mtVal, .mtValLigneNf { display: inline-flex; align-items: center; gap: 6px; font-style: italic; font-weight: 600; font-size: 15px; }
+.mtLigne[aria-pressed="true"] { border-color: var(--msil-c); background: var(--surface); }
+.mtLigne[aria-pressed="true"] .mtVal { font-size: 22px; font-weight: 800; }
+.mtLigne[aria-pressed="true"].mtNf .mtVal { font-size: 16px; }
+.mtRaison { margin: 4px 2px 2px; padding: 8px 10px; font-size: 14px; color: var(--indigo-text); background: var(--warn-bg); border-radius: 10px; }
+
+/* --- ordinateur : silhouette à gauche (elle reste en place), liste à droite --- */
+@container (min-width: 760px) {
+  .mtApp {
+    grid-template-columns: minmax(320px, 5fr) minmax(0, 6fr); column-gap: 24px;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "tete tete" "sil zones" "sil liste";
+  }
+  .mtApp.mtAvecAlerte {
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas: "tete tete" "sil zones" "sil alerte" "sil liste";
+  }
+  .mtFigure { flex: 1 1 0; height: auto; min-height: 260px; }
+}
+
+/* --- barre du bas : prix convenu, puis Accepter / Refuser -------------------- */
+.mtBarre {
+  position: sticky; bottom: 0; z-index: 30;
+  background: var(--surface); border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(31, 42, 68, .10);
+  margin: 0 calc(-1 * var(--gutter, 16px)); padding: 8px var(--gutter, 16px) calc(8px + env(safe-area-inset-bottom, 0px));
+}
+.mtBarreIn { max-width: 1120px; margin: 0 auto; display: grid; gap: 6px; }
+.mtPrix { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--text-secondary); line-height: 1.2; }
+.mtPrixChamp { display: inline-flex; align-items: center; gap: 6px; }
+.mtPrixChamp input {
+  width: 8.5em; min-height: var(--touch-min, 44px); padding: 0 10px; text-align: right;
+  font: inherit; font-size: 18px; font-weight: 800; color: var(--indigo-text);
+  background: var(--surface); border: 2px solid var(--text-secondary); border-radius: var(--radius-button);
+}
+.mtPrixChamp input::placeholder { color: var(--text-secondary); opacity: 1; font-weight: 600; }
+.mtPrixChamp input[aria-invalid="true"] { border-color: var(--error); }
+.mtPrixErr { margin: 0; font-size: 13px; color: var(--error); text-align: right; }
+.mtBarreBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mtBtn {
+  min-height: 48px; padding: 0 18px; border-radius: var(--radius-button);
+  font: inherit; font-weight: 700; cursor: pointer; border: 1px solid transparent;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.mtBtn:disabled { opacity: .55; cursor: not-allowed; }
+.mtBtnPrim { background: var(--violet-solid); color: var(--on-violet, #fff); }
+.mtBtnSec { background: var(--surface); color: var(--indigo-text); border-color: var(--border); }
+.mtBtnDanger { background: var(--error); color: var(--bg); }
+.mtBarre .mtBtn { width: 100%; min-height: 46px; }
+.mtRefus {
+  position: absolute; left: var(--gutter, 16px); right: var(--gutter, 16px); bottom: 100%; margin-bottom: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card);
+  box-shadow: var(--shadow); padding: 12px; display: grid; gap: 8px; max-width: 520px; margin-left: auto; margin-right: auto;
+}
+.mtRefus label { font-weight: 600; font-size: 14px; }
+.mtRefus textarea {
+  width: 100%; min-height: 64px; padding: 8px 10px; font: inherit; color: var(--indigo-text);
+  background: var(--bg-alt); border: 1px solid var(--border); border-radius: var(--radius-button); resize: vertical;
+}
+.mtRefusBtns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; }
+@media (min-width: 760px) {
+  .mtBarreIn { display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+  .mtBarreIn > div:first-child { margin-right: auto; }
+  .mtPrix { gap: 14px; }
+  .mtBarreBtns { width: 420px; }
+}
+
+/* --- « Voir tous les traits » ------------------------------------------------ */
+.mtEcranPlein { min-height: 0; }
+.mtToutTete { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; min-height: 46px; }
+.mtToutTete h2 { margin: 0; font-size: 18px; }
+.mtToutTete h2:focus { outline: none; }
+.mtCarte { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 12px; }
+.mtTout .mtVues { justify-content: center; margin-bottom: 4px; }
+.mtInfoTout { margin: 8px 0 0; padding: 10px 12px; border-radius: var(--radius-button); background: var(--bg-alt); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.mtListeTout { margin-top: 10px; }
+.mtListeTout summary { min-height: var(--touch-min, 44px); display: flex; align-items: center; cursor: pointer; font-weight: 700; padding: 0 4px; border-radius: 8px; }
+.mtListeTout ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.mtListeTout li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; background: var(--bg-alt); }
+.mtListeTout .mtNum { width: 26px; height: 26px; font-size: 12px; }
+.mtListeTout .mtNom { white-space: normal; overflow-wrap: anywhere; font-size: 15px; }
+.mtListeTout .mtVal { font-size: 15px; }
+
+/* --- fiche atelier ----------------------------------------------------------- */
+.mtFicheBarre { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.mtFiche {
+  background: #ffffff; color: #1f2a44;
+  border: 1px solid #e5e1ee; border-radius: 12px;
+  padding: 16px; max-width: 820px; margin: 0 auto; box-shadow: var(--shadow);
+}
+.mtFicheTete { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid #1f2a44; margin-bottom: 10px; }
+.mtFicheSur { margin: 0 0 2px; font-size: 13px; font-weight: 700; color: #5b6472; }
+.mtFicheTitre { margin: 0; font-size: 22px; line-height: 1.2; }
+.mtFicheSous { margin: 2px 0 0; font-size: 14px; color: #5b6472; }
+.mtFicheDate { text-align: right; font-size: 12.5px; color: #5b6472; line-height: 1.35; flex: none; }
+.mtFicheDate p { margin: 0; }
+.mtFicheColonnes { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.mtFicheGroupe h2 {
+  display: flex; align-items: center; gap: 8px; margin: 8px 0 4px; padding-bottom: 3px;
+  border-bottom: 1.5px solid #e5e1ee; font-family: var(--font-body, inherit); font-size: 15px; font-weight: 800; color: #1f2a44;
+}
+.mtFichePuce { width: 11px; height: 11px; border-radius: 50%; background: var(--mt-papier); flex: none; }
+.mtFicheGroupe.msilG-haut { --mt-papier: #4c1d95; }
+.mtFicheGroupe.msilG-poitrine { --mt-papier: #a35317; }
+.mtFicheGroupe.msilG-taille { --mt-papier: #136f34; }
+.mtFicheGroupe.msilG-jambes { --mt-papier: #be123c; }
+.mtFiche table { width: 100%; border-collapse: collapse; }
+.mtFiche td, .mtFiche th { padding: 4px 2px; border-bottom: 1px solid #eeeaf5; vertical-align: middle; text-align: left; }
+.mtFicheNum { width: 28px; text-align: center !important; font-size: 12px; font-weight: 700; }
+.mtFicheNum::before { content: none; }
+.mtFicheNom { font-size: 15px; font-weight: 600; padding-left: 8px !important; }
+.mtFicheVal { text-align: right !important; font-size: 15px; font-weight: 800; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.mtFicheNf td, .mtFicheNf th { background: #fef3c7; }
+.mtFicheNf .mtFicheVal { color: #92400e; font-style: italic; font-weight: 700; white-space: normal; }
+.mtFicheSuite { margin: 2px 0 4px; font-size: 11.5px; color: #92400e; }
+.mtFichePied { margin-top: 10px; padding-top: 6px; border-top: 1px solid #e5e1ee; font-size: 12px; color: #5b6472; }
+@media (min-width: 720px) {
+  .mtFiche { padding: 22px 26px; }
+  .mtFicheColonnes { grid-template-columns: 1fr 1fr; gap: 6px 26px; }
+  .mtFicheNom { font-size: 15.5px; }
+  .mtFicheVal { font-size: 16px; }
+  .mtFiche td, .mtFiche th { padding: 5px 2px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mtNav { transition: transform .1s ease; }
+}
+
+/* --- impression : fiche atelier sur une page A4 ------------------------------ */
+@media print {
+  @page { size: A4; margin: 12mm 12mm; }
+  .mtFicheBarre, .mtBarre, .mtAide { display: none !important; }
+  .tPage.mtPage, .mtEcranPlein { max-width: none; padding: 0; }
+  .mtFiche { border: 0; border-radius: 0; box-shadow: none; margin: 0; padding: 0; max-width: none; width: auto; background: #fff !important; color: #1f2a44 !important; }
+  .mtFicheColonnes { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 4mm 8mm !important; }
+  .mtFicheTitre { font-size: 19pt; }
+  .mtFicheSur { font-size: 9pt; }
+  .mtFicheSous { font-size: 10pt; }
+  .mtFicheDate { font-size: 9pt; }
+  .mtFicheGroupe { break-inside: avoid; }
+  .mtFicheGroupe h2 { font-size: 11pt; margin: 4mm 0 1mm; }
+  .mtFiche td, .mtFiche th { padding: 1.6mm 1mm; }
+  .mtFicheNum { font-size: 9pt; }
+  .mtFicheNom { font-size: 11.5pt; }
+  .mtFicheVal { font-size: 12pt; }
+  .mtFicheNf .mtFicheVal { font-size: 9.5pt; }
+  .mtFicheNf td, .mtFicheNf th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mtFicheSuite { font-size: 8.5pt; }
+  .mtFichePied { font-size: 8.5pt; margin-top: 4mm; }
+}
+
+/* Mention discrète : mesure chiffrée à confirmer au mètre. */
+.mtConfirmer { display: block; font-size: 11.5px; font-weight: 600; font-style: italic; line-height: 1.2; opacity: 0.75; }
+/* D'où à où, sous le nom d'une longueur. */
+.mtTrajet { display: block; font-size: 11.5px; font-weight: 500; line-height: 1.2; opacity: 0.75; }

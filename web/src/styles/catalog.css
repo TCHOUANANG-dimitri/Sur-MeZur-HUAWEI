@@ -1,0 +1,605 @@
+/* Catalogue et fiche modele. */
+
+.modelCard {
+  display: block;
+  color: inherit;
+  min-width: 0;
+}
+
+/* Rapport fixe : les vignettes gardent la meme hauteur quelle que soit la
+   largeur de colonne, donc la grille reste reguliere a toutes les tailles
+   d'ecran sans hauteur codee en dur. */
+.modelCardImage {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-card);
+  background-size: cover;
+  background-position: center;
+  /* Écru « craie » sous les vignettes de modèles (seulement là). */
+  background-color: var(--craie);
+}
+
+/* Coeur « Enregistrer » sur la vignette : 40 px, au pouce. */
+.modelCardSave {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-glass);
+  color: var(--indigo-text);
+  box-shadow: 0 2px 8px rgba(31, 42, 68, 0.18);
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.modelCardSave:active { transform: scale(0.9); }
+.modelCardSaveOn { color: var(--like); }
+.modelCardSaveOn svg { fill: currentColor; }
+
+.modelCardBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--violet-solid);
+  color: var(--on-violet);
+}
+
+.modelCardName {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modelCardCategory {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- Fiche modele --------------------------------------------------------- */
+.modelDetail {
+  display: grid;
+  gap: var(--gutter);
+}
+
+@media (min-width: 900px) {
+  .modelDetail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.modelHero {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-card);
+  background-size: cover;
+  background-position: center;
+  background-color: var(--bg-alt);
+}
+
+@media (min-width: 900px) {
+  .modelHero {
+    position: sticky;
+    top: calc(var(--header-h) + 16px);
+  }
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  align-items: flex-start;
+}
+
+/* --- Prise de photo -------------------------------------------------------- */
+.photoPicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.photoPicker:focus-visible {
+  outline: 2px solid var(--violet-vivid);
+  outline-offset: 2px;
+}
+
+/* Vignette et cadre vide partagent la meme empreinte, pour que la mise en
+   page ne bouge pas au moment ou la photo est choisie. */
+.photoPreview,
+.photoPlaceholder {
+  width: 72px;
+  height: 96px;
+  border-radius: 10px;
+  flex: none;
+}
+
+.photoPreview {
+  object-fit: cover;
+}
+
+.photoPlaceholder {
+  display: grid;
+  place-items: center;
+  background: var(--bg-alt);
+  font-size: 26px;
+}
+
+.photoPickerText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.photoPickerLabel {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.photoDone {
+  color: var(--success);
+}
+
+/* --- Accueil, calque sur l'ecran mobile ------------------------------------
+   Structure identique : salutation surmontee de la marque, barre de
+   recherche, puis un rail horizontal par section. Les rails debordent
+   volontairement la gouttiere pour aller au bord de l'ecran, comme les
+   ScrollView horizontales du mobile.                                        */
+.home {
+  padding: 8px 0 24px;
+}
+
+/* Le bandeau Ndop touche le haut de l'écran (le padding du haut de .home est annulé). */
+.home > .ndop-ruban {
+  margin-top: -8px;
+}
+
+.homeTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px var(--gutter) 4px;
+}
+
+.homeHello {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.homeBrand {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--indigo-text);
+}
+
+.homeSearchBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px var(--gutter);
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--bg-alt);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.homeMeasureCta {
+  display: grid;
+  gap: 12px;
+  margin: 14px var(--gutter) 4px;
+  padding: 18px;
+  border-radius: var(--radius-card);
+  background: var(--gradient);
+  color: var(--on-violet);
+  /* Motif Ndop (losange en filigrane) posé sur le dégradé : voir ::after. */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Losange Ndop double, blanc à 20 % : décoratif, hors de la zone de texte
+   (le bloc de texte lui laisse 68 px à droite). Texte mesuré au pire pixel :
+   5,1:1 au moins dans les deux thèmes. */
+.homeMeasureCta::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+  top: -20px;
+  width: 100px;
+  height: 100px;
+  opacity: 0.2;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M55 8 102 55 55 102 8 55Z'/%3E%3Cpath d='M55 30 80 55 55 80 30 55Z'/%3E%3C/g%3E%3Ccircle cx='55' cy='55' r='5' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.homeMeasureCta > div,
+.homeMeasureCta .btn {
+  position: relative;
+  z-index: 1;
+}
+
+.homeMeasureCta > div {
+  padding-right: 68px;
+}
+
+.homeMeasureCta h2 {
+  color: var(--on-violet);
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.homeMeasureCta p {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+/* Bouton blanc dans les deux themes : le violet du texte reste donc le
+   violet fonce de la marque (en sombre, --violet-primary est clair). */
+.homeMeasureCta .btnPrimary {
+  background: #fff;
+  color: #5b21b6;
+}
+
+/* « Mes commandes » : memes marges que les blocs voisins. */
+.homeOrders {
+  margin: 12px var(--gutter) 0;
+}
+
+@media (min-width: 640px) {
+  .homeMeasureCta {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 22px 24px;
+  }
+
+  .homeMeasureCta .btnBlock {
+    width: auto;
+    min-width: 190px;
+  }
+
+  /* Deux colonnes : le motif se place dans l'espace entre le texte et le bouton. */
+  .homeMeasureCta > div {
+    padding-right: 0;
+  }
+  .homeMeasureCta::after {
+    right: 228px;
+    top: -24px;
+  }
+}
+
+/* `.home` devant : la page publique (accueil.css) a sa propre `.homeSection`
+   avec de grandes marges, qui s'appliquait aussi ici. */
+.home .homeSection {
+  margin-top: 18px;
+  padding: 0;
+}
+
+.homeSectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 var(--gutter);
+  margin-bottom: 10px;
+}
+
+.homeSectionTitle {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.homeSeeAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--violet-primary);
+}
+
+/* Rail horizontal : cartes de 140 px comme sur le mobile, defilement au
+   doigt, et debordement jusqu'au bord de l'ecran pour que le debord de la
+   carte suivante signale le geste. */
+.homeRail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 140px;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 var(--gutter) 4px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.homeRail::-webkit-scrollbar {
+  display: none;
+}
+
+.homeRail > * {
+  scroll-snap-align: start;
+}
+
+/* Sur grand ecran, le defilement horizontal n'a plus d'interet : la section
+   devient une grille qui remplit la largeur. */
+@media (min-width: 1024px) {
+  .homeRail {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    overflow-x: visible;
+  }
+}
+
+.homeContribute {
+  display: grid;
+  gap: 12px;
+  margin: 26px var(--gutter) 0;
+  padding: 18px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-card);
+}
+
+.homeContribute h2 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.homeContribute p {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .homeContribute {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.measureRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: inherit;
+}
+
+/* --- Fiche modele : galerie, favori, selection ----------------------------- */
+.modelThumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.modelThumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.modelThumb {
+  width: 56px;
+  height: 74px;
+  flex: none;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.modelThumbActive {
+  border-color: var(--violet-primary);
+}
+
+.modelTitleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.likeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.likeBtnActive {
+  background: var(--like-bg);
+  border-color: var(--like);
+  color: var(--like);
+}
+.likeBtnActive svg { fill: currentColor; }
+
+.modelDescription {
+  margin: 14px 0 0;
+  max-width: 62ch;
+}
+
+.modelNext {
+  margin: 20px 0;
+}
+
+.modelNext h3 {
+  margin-bottom: 6px;
+}
+
+.modelNext p {
+  margin: 0;
+}
+
+/* --- Proposer un modele ---------------------------------------------------- */
+.proposePhotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.proposePhoto,
+.proposeAdd {
+  width: 76px;
+  height: 100px;
+  border-radius: 12px;
+  flex: none;
+}
+
+.proposePhoto {
+  object-fit: cover;
+}
+
+.proposeAdd {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed var(--border);
+  background: var(--bg-alt);
+  color: var(--violet-primary);
+  cursor: pointer;
+}
+
+/* --- Bandeau de selection -------------------------------------------------- */
+.selectionBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-card);
+  background: var(--violet-tint);
+  color: var(--violet-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.selectionBar span {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Fiche modele : passage au modele voisin par balayage. `pan-y` laisse le
+   defilement vertical au navigateur et nous donne le geste horizontal ; la
+   position pendant le geste est posee par la page (style en ligne). */
+.modelSwipeViewport {
+  /* La fiche qui sort ne cree pas de defilement horizontal ; `clip` (et non
+     `hidden`) garde la photo collante sur ordinateur. */
+  overflow-x: clip;
+}
+
+.modelSwipe {
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.modelEnterNext {
+  animation: modelEnterNext 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.modelEnterPrev {
+  animation: modelEnterPrev 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes modelEnterNext {
+  from { transform: translate3d(40%, 0, 0); opacity: 0.2; }
+  to { transform: none; opacity: 1; }
+}
+
+@keyframes modelEnterPrev {
+  from { transform: translate3d(-40%, 0, 0); opacity: 0.2; }
+  to { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modelEnterNext,
+  .modelEnterPrev {
+    animation: none;
+  }
+}
+
+.modelSuiteNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.modelSuiteNav span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--indigo-text);
+}
+
+.modelSuiteNav small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.modelSuiteNav button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--indigo-text);
+  cursor: pointer;
+}
+
+.modelSuiteNav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

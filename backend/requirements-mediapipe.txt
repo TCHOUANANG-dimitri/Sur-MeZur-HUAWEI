@@ -1,0 +1,5 @@
+# A installer APRES requirements.txt et requirements-vision.txt, avec --no-deps :
+#   pip install --no-deps -r requirements-mediapipe.txt
+# Raison : voir requirements-vision.txt (numpy<2 declare a tort pour notre usage).
+# jax, jaxlib, sounddevice et opencv-contrib-python ne servent pas a la pose : pas installes.
+mediapipe==0.10.18

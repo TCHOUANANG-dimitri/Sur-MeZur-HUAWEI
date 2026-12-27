@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+ms_env/
+
+# Node
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Réglages et secrets : jamais dans le dépôt
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pem
+*.key
+
+# Bases et fichiers créés par l'application : jamais de photo de personne ici
+*.db
+*.db-wal
+*.db-shm
+backend/uploads/
+backend/protected_store/
+backend/avatar_store/
+backend/dataset_store/
+donnees_locales/

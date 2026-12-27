@@ -1,0 +1,3 @@
+# Dependances necessaires aux SEULS tests (le CI les installe en plus de requirements.txt ; la production non).
+# TestClient de Starlette exige httpx. Version alignee sur celle du poste de developpement.
+httpx==0.28.1

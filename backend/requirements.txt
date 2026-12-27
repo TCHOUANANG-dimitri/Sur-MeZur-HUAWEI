@@ -1,0 +1,28 @@
+fastapi==0.143.0
+uvicorn[standard]==0.30.6
+SQLAlchemy==2.0.35
+# Pilote PostgreSQL (Supabase). Version « binary » : embarque libpq, rien a
+# compiler sur le serveur. Inutile en SQLite, mais sans effet de bord.
+psycopg[binary]==3.2.10
+pydantic==2.9.2
+pydantic-settings==2.5.2
+PyJWT==2.15.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+python-multipart==0.0.31
+# Les photos envoyees sont reecrites par le serveur (services/images.py).
+# 13.0.0 corrige les avis de securite ; elle demande Python 3.11 ou plus.
+Pillow>=13.0; python_version >= "3.11"
+Pillow>=12.3; python_version < "3.11"
+email-validator==2.2.0
+# Optimisation des poids de morph targets (calibration avatar)
+numpy>=1.24.0
+scipy>=1.10.0
+# Moteur de patrons « garmentcode-v1 » (app/services/patrons) : GarmentCode est
+# copie dans third_party/garmentcode (MIT) ; il lui faut pyyaml et svgpathtools.
+# shapely calcule les valeurs de couture, reportlab ecrit le PDF A4 a l'echelle.
+PyYAML>=6.0
+svgpathtools==1.8.0
+svgwrite==1.4.3
+shapely==2.0.7
+reportlab==4.2.5

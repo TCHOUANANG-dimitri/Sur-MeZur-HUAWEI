@@ -1,0 +1,279 @@
+/* ==========================================================================
+   Espace tailleur (B3). Mobile d'abord : une colonne, gros boutons (≥ 56 px),
+   peu de texte. Les fiches imprimables reutilisent les classes `.fiche*`
+   de mesures.css, pour un rendu papier identique a l'espace client.
+   ========================================================================== */
+
+/* Les pages tailleur sont posees directement dans .shellMain, sans
+   .container : c'est donc .tPage qui porte la marge laterale (sinon tout le
+   contenu touche les bords du telephone) et la largeur maximale. L'en-tete
+   de page, lui, reste d'un bord a l'autre. */
+.tPage {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 28px;
+}
+.tPage > .header { margin: 0 calc(-1 * var(--gutter)); }
+.tPage > .header + * { margin-top: 4px; }
+.tHeader { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tHeader h1 { margin: 0; font-size: 22px; flex: 1; }
+/* Telephone : le titre de section prend sa ligne, les boutons se partagent
+   la suivante (plus de bouton renvoye seul sous le titre). */
+@media (max-width: 480px) {
+  .tHeader > h2 { flex: 1 1 100% !important; }
+  .tHeader > .btn { flex: 1 1 0; }
+}
+
+/* Statistiques d'accueil */
+.tStats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tStat {
+  background: linear-gradient(180deg, var(--surface), var(--bg-alt));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  display: grid;
+  gap: 2px;
+}
+.tStatValue { font-size: 24px; font-weight: 700; color: var(--indigo-text); }
+.tStatValueAlert { color: var(--error); }
+.tStatLabel { font-size: 12px; color: var(--text-secondary); }
+
+/* Gros boutons d'action (≥ 56 px, au pouce) */
+.tBigButtons { display: grid; gap: 10px; }
+.tBigBtn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--gradient);
+  box-shadow: 0 8px 22px rgba(91, 33, 182, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  color: #fff;
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  min-height: 64px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tBigBtn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(91, 33, 182, 0.28); }
+.tBigBtn:active { transform: translateY(0); }
+.tBigBtnSecondary { background: var(--surface); color: var(--violet-text); border: 1.5px solid var(--violet-primary); box-shadow: var(--shadow-sm); }
+.tBigBtnSecondary:hover { background: var(--violet-tint); }
+.tBigBtnIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.tBigBtnSecondary .tBigBtnIcon { background: var(--violet-tint); color: var(--violet-primary); }
+.tBigBtn small { display: block; font-weight: 400; font-size: 13px; opacity: 0.85; }
+
+/* Listes (clients, travaux, commandes, patrons) */
+.tSearch { margin-bottom: 4px; }
+.tFilters { display: flex; gap: 8px; flex-wrap: wrap; }
+.tList { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.tRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  text-decoration: none;
+  color: inherit;
+  min-height: 56px;
+  /* Aussi utilise sur des <button> (choix d'un client) : texte a gauche. */
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+a.tRow:hover, button.tRow:hover { border-color: var(--violet-vivid); }
+.tRowActive { box-shadow: 0 0 0 3px var(--violet-tint); }
+.tRowMain { flex: 1; min-width: 0; }
+.tRowTitle { font-weight: 600; font-size: 15px; }
+.tRowSub { font-size: 13px; color: var(--text-secondary); }
+.tAvatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--violet-tint);
+  color: var(--violet-text);
+  font-weight: 700;
+}
+
+/* Ligne d'actions (appeler, WhatsApp, partager, imprimer) */
+.tActionRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tActionRow .btn { min-height: 52px; text-decoration: none; }
+/* Un bouton seul (ou un nombre impair) prend toute la largeur : pas de
+   libelle coupe sur deux lignes dans une demi-colonne. */
+/* Vert WhatsApp conserve ; texte sombre : le blanc dessus ne faisait que 2:1. */
+.btnWhatsapp { background: #25d366; color: #0b1f14; border: 0; font-weight: 600; }
+.btnWhatsapp:hover { background: #1ebe5b; }
+.tNotice {
+  margin: -4px 0 0;
+  font-size: 14px;
+  color: var(--success);
+  font-weight: 500;
+}
+.tActionRow > :only-child,
+.tActionRow > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Mesures : saisie manuelle des 12 mensurations */
+/* Deux colonnes des 340 px : douze mesures tiennent en six lignes au lieu de
+   douze. Les libelles longs passent a la ligne, les champs restent alignes. */
+.tMeasureGrid { display: grid; gap: 10px 12px; align-items: end; }
+@media (min-width: 340px) {
+  .tMeasureGrid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 720px) {
+  .tMeasureGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Messagerie commande */
+
+/* Patron assemble, a la largeur de l'ecran (le pincement du navigateur
+   suffit pour zoomer). */
+.tSvgFrame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.tSvgFrame img { display: block; width: 100%; height: auto; }
+
+/* Etapes de suivi d'une commande */
+.tTracker { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.tTracker li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; font-size: 15px; }
+.tTrackerDot {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  margin-top: 1px;
+}
+.tTrackerDone .tTrackerDot { background: var(--success); border-color: var(--success); color: #fff; }
+.tTrackerNow { font-weight: 700; }
+
+
+
+@media (min-width: 720px) {
+  .tBigButtons { grid-template-columns: repeat(3, 1fr); }
+  .tBigBtn { flex-direction: column; text-align: center; padding: 20px 16px; }
+}
+
+/* --- Nouveau patron : analyse de la photo par l'IA ------------------------ */
+.tAnalysePhoto {
+  display: block;
+  margin-top: 10px;
+  max-width: 100%;
+  max-height: 360px;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.tAnalyseEnCours { align-items: center; margin-top: 12px; }
+.tSpinnerSmall { flex: none; width: 20px; height: 20px; border-width: 2px; }
+.tAnalyse { margin-top: 12px; }
+.tAnalyseTitre { font-size: 16px; margin: 0 0 6px; }
+.tAnalyseVu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px 16px;
+  margin: 10px 0;
+}
+.tAnalyseVu dt { font-size: 12px; color: var(--text-secondary); }
+.tAnalyseVu dd { margin: 0; font-weight: 600; color: var(--indigo-text); }
+.tAnalyseDetails {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+}
+.tAnalyseDetails legend { padding: 0 4px; font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+
+/* --- Annuaire des tailleurs (cote client) --------------------------------- */
+.tFilterPair { margin: 0; }
+@media (min-width: 640px) {
+  .tFilterPair { grid-template-columns: 1fr 1fr; }
+}
+.tailorThumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--violet-tint);
+  color: var(--violet-primary);
+  font-weight: 700;
+  font-size: 20px;
+}
+.tailorThumb img { width: 100%; height: 100%; object-fit: cover; }
+.tailorHero { display: flex; align-items: center; gap: 14px; }
+.tailorHero .tailorThumb { width: 72px; height: 72px; font-size: 30px; border-radius: 18px; }
+.tailorHero h2 { margin: 0; font-size: 20px; }
+.tailorBlockTitle { font-size: 16px; margin: 0 0 8px; }
+.tailorAddress { margin: 0 0 10px; line-height: 1.5; }
+
+/* --- Choix d'une fiche ou d'un modele (commande) -------------------------- */
+.tPick { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.tPick legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.tPickItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  cursor: pointer;
+}
+.tPickItem:has(input:checked) { border-color: var(--violet-vivid); box-shadow: 0 0 0 3px var(--violet-tint); }
+.tPickItem input { accent-color: var(--violet-primary); width: 18px; height: 18px; flex: none; }
+.tPickThumb { flex: none; width: 44px; height: 54px; border-radius: 8px; object-fit: cover; background: var(--violet-tint); }
+
+/* --- Finances du tailleur -------------------------------------------------- */
+.tMoney { font-size: 20px; font-weight: 700; color: var(--indigo-text); }
+.tBars { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin: 8px 0 0; padding: 0; list-style: none; }
+.tBars li { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%; min-width: 0; }
+.tBar { width: 100%; max-width: 36px; border-radius: 6px 6px 0 0; background: var(--violet-primary); min-height: 2px; }
+.tBarLabel { font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+.tStatsMoney .tStatValue { font-size: 17px; line-height: 1.2; word-break: break-word; }
+.srOnly {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Fiche client : lien « + Nouveau travail » sur 44 px de haut. */
+.tNewJobLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Fiche client : les deux boutons du bas ne se collent plus. */
+.tClientActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}

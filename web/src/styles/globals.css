@@ -1,0 +1,421 @@
+/* ============================================================================
+   Sur-MeZur — socle visuel de la version web
+
+   Approche MOBILE-FIRST stricte : les regles de base decrivent le telephone,
+   les `@media (min-width: ...)` n'ajoutent que ce que les grands ecrans
+   gagnent. C'est l'inverse de l'ancien frontend Vite, qui dessinait une
+   colonne fixe de 420 px au milieu de l'ecran (`.app-shell { max-width:
+   420px }`) : sur un ordinateur on voyait un telephone entoure de vide, et
+   sur une tablette la mise en page ne s'adaptait jamais.
+
+   Trois paliers seulement, choisis sur les usages reels et non sur des
+   tailles d'appareils precises :
+     - base            telephone, une colonne
+     - >= 720px        tablette / grand telephone paysage, grilles a 2-3 col.
+     - >= 1024px       ordinateur, navigation laterale permanente
+   ========================================================================= */
+
+:root {
+  /* Couleurs — reprises telles quelles de frontend/src/theme/tokens.ts pour
+     que le web et le mobile restent identiques a l'oeil. */
+  --violet-primary: #5b21b6;
+  --violet-vivid: #7c3aed;
+  --violet-deep: #4c1d95;
+  --indigo-text: #1f2a44;
+  --bg: #ffffff;
+  --bg-alt: #f4f2f8;
+  /* `surface` est distinct de `bg` dans les tokens du mobile : il designe le
+     fond d'un element pose SUR la page (carte, champ, feuille). Les deux se
+     confondent en theme clair, mais les separer des maintenant evite d'avoir
+     a reprendre chaque composant le jour ou le theme sombre est porte. */
+  --surface: #ffffff;
+  /* Voile violet leger derriere les petites tuiles d'icone (mobile: violetTint). */
+  --violet-tint: #ede9fe;
+  --bg-page: #eceaf2;
+  --border: #e5e1ee;
+  --text-secondary: #5b6472;
+  /* Teintes d'etat assez foncees pour du texte (4,5:1 au moins), y compris
+     sur leur propre fond teinte (pastilles, bandeaux). */
+  --success: #136f34;
+  --error: #b91c1c;
+  --pending: #92400e;
+
+  --gradient: linear-gradient(135deg, var(--violet-action), var(--violet-deep));
+
+  --radius-card: 16px;
+  --radius-button: 12px;
+  --radius-chip: 999px;
+  --radius-media: 10px;
+
+  /* Surfaces translucides (barre du haut, boutons sur photo), fond doux
+     des ecrans d'accueil, pastilles d'avertissement et de favori. */
+  --surface-glass: rgba(255, 255, 255, 0.92);
+  /* Violet en couleur de TEXTE (fonce en clair, eclairci en sombre). */
+  --violet-text: #4c1d95;
+  --bg-soft: #faf7ff;
+  --warn-bg: #fef3c7;
+  --like: #e11d48;
+  --like-bg: #fff1f2;
+
+  /* --- Ndop Indigo (validé le 11/12/2026) : voir le design system ---------- */
+  /* Début du dégradé de bouton : en sombre, évite les 4,2:1 de violet-vivid. */
+  --violet-action: #7c3aed;
+  --on-violet: #ffffff;
+  /* Violet en FOND PLEIN sous du blanc : violet-primary en clair, violet-deep
+     en sombre (puce active, pastille d'étape, coche de sélection). */
+  --violet-solid: #5b21b6;
+  --on-error: #ffffff;
+  --ndop-nuit: #14105c;
+  --ndop-indigo: #2b2780;
+  --craie: #f7f4ec; /* sous les vignettes de modèles, seulement */
+  --cartouche: #f7f4ec; /* cartouche du logo en thème sombre */
+  --cuivre: #a35317; /* accent discret : jamais un bouton */
+  --on-cuivre: #ffffff;
+  --cuivre-soft: #fbeede;
+  --on-nuit: #c9cde8;
+  /* Logo : posé directement en clair, sur un cartouche écru en thème sombre. */
+  --logo-bg: transparent;
+  --logo-pad: 0;
+  --logo-pad-sm: 0;
+  --logo-radius: 0;
+  /* Barre du bas : blanche le jour, « nuit » en thème sombre. */
+  --tab-bg: var(--bg);
+  --tab-border: var(--border);
+  --tab-ink: var(--text-secondary);
+  --tab-ink-on: var(--violet-primary);
+  --tab-accent: color-mix(in oklab, var(--violet-vivid) 55%, transparent);
+  --tab-accent-on: var(--violet-vivid);
+  --tab-fill: var(--violet-tint);
+  --tab-mark: transparent;
+  color-scheme: light;
+
+  --shadow-sm: 0 1px 3px rgba(31, 42, 68, 0.06);
+  --shadow: 0 4px 16px rgba(31, 42, 68, 0.08);
+  --shadow-lg: 0 12px 32px rgba(31, 42, 68, 0.12);
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Espacements nommés (valeurs relevées dans les feuilles de style). */
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-40: 40px;
+  --touch-min: 44px;
+  --gutter-min: 18px;
+  --gutter-max: 32px;
+
+  /* Gouttiere fluide : 18px sur un petit telephone, jusqu'a 32px sur grand ecran.
+     Evite d'empiler des media queries juste pour du padding. */
+  --gutter: clamp(var(--gutter-min), 5vw, var(--gutter-max));
+
+  /* Hauteur de la barre d'onglets du bas, reservee en bas de page pour que
+     le dernier element d'une liste ne soit jamais masque (le defaut de
+     cadrage deja rencontre sur l'ecran avatar du mobile). */
+  --tabbar-h: 64px;
+  --sidenav-w: 244px;
+  --header-h: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Theme sombre : il suit le reglage du telephone, sauf choix explicite dans
+   l'application (Profil > Theme) ou dans l'administration : html[data-theme],
+   qui l'emporte dans les deux sens. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --violet-primary: #a78bfa;
+    --violet-vivid: #8b5cf6;
+    --violet-deep: #6d28d9;
+    --indigo-text: #ece9f6;
+    --bg: #17141f;
+    --bg-alt: #221e2d;
+    --surface: #1c1926;
+    --violet-tint: #2c2343;
+    --bg-page: #110f17;
+    --border: #322c40;
+    --text-secondary: #a8a2ba;
+    --success: #4ade80;
+    --error: #f87171;
+    --pending: #fbbf24;
+    --surface-glass: rgba(23, 20, 31, 0.92);
+    --violet-text: #c4b5fd;
+    --bg-soft: #1b1724;
+    --warn-bg: #3a2a0c;
+    --like: #fb7185;
+    --like-bg: #3a1420;
+
+    --violet-action: #7c3aed;
+    --violet-solid: #6d28d9;
+    --on-error: #1a0a0a;
+    --ndop-indigo: #3b36a6;
+    --craie: #26212f;
+    --cuivre: #f0a868;
+    --on-cuivre: #1a1209;
+    --cuivre-soft: #3a2512;
+    --logo-bg: var(--cartouche);
+    --logo-pad: 8px 12px;
+    --logo-pad-sm: 4px;
+    --logo-radius: 14px;
+    --tab-bg: var(--ndop-nuit);
+    --tab-border: rgba(255, 255, 255, 0.14);
+    --tab-ink: var(--on-nuit);
+    --tab-ink-on: var(--on-violet);
+    --tab-accent: color-mix(in oklab, #fff 40%, transparent);
+    --tab-accent-on: var(--cuivre);
+    --tab-fill: var(--ndop-indigo);
+    --tab-mark: var(--cuivre);
+    color-scheme: dark;
+  }
+}
+
+
+/* Thème choisi dans l'application (Profil > Thème, lib/theme.ts) : sombre
+   même si le téléphone est en clair. Mêmes valeurs que ci-dessus. */
+:root[data-theme="dark"] {
+    --violet-primary: #a78bfa;
+    --violet-vivid: #8b5cf6;
+    --violet-deep: #6d28d9;
+    --indigo-text: #ece9f6;
+    --bg: #17141f;
+    --bg-alt: #221e2d;
+    --surface: #1c1926;
+    --violet-tint: #2c2343;
+    --bg-page: #110f17;
+    --border: #322c40;
+    --text-secondary: #a8a2ba;
+    --success: #4ade80;
+    --error: #f87171;
+    --pending: #fbbf24;
+    --surface-glass: rgba(23, 20, 31, 0.92);
+    --violet-text: #c4b5fd;
+    --bg-soft: #1b1724;
+    --warn-bg: #3a2a0c;
+    --like: #fb7185;
+    --like-bg: #3a1420;
+
+    --violet-action: #7c3aed;
+    --violet-solid: #6d28d9;
+    --on-error: #1a0a0a;
+    --ndop-indigo: #3b36a6;
+    --craie: #26212f;
+    --cuivre: #f0a868;
+    --on-cuivre: #1a1209;
+    --cuivre-soft: #3a2512;
+    --logo-bg: var(--cartouche);
+    --logo-pad: 8px 12px;
+    --logo-pad-sm: 4px;
+    --logo-radius: 14px;
+    --tab-bg: var(--ndop-nuit);
+    --tab-border: rgba(255, 255, 255, 0.14);
+    --tab-ink: var(--on-nuit);
+    --tab-ink-on: var(--on-violet);
+    --tab-accent: color-mix(in oklab, #fff 40%, transparent);
+    --tab-accent-on: var(--cuivre);
+    --tab-fill: var(--ndop-indigo);
+    --tab-mark: var(--cuivre);
+    color-scheme: dark;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Empeche iOS de grossir les textes en paysage sans desactiver le zoom
+     manuel de l'utilisateur (ce que `user-scalable=no` ferait, au prix de
+     l'accessibilite). */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg-page);
+  color: var(--indigo-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  /* Chiffres de pleine hauteur : ceux de la police des titres sont
+     « elzeviriens » par defaut, et son zero se lit comme la lettre o. */
+  font-variant-numeric: lining-nums;
+  min-height: 100dvh;
+}
+
+a {
+  color: var(--violet-primary);
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Sur iOS, un champ dont la police fait moins de 16px declenche un zoom
+   automatique a la mise au point, qui decale toute la page. */
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(24px, 6vw, 34px);
+}
+h2 {
+  font-size: clamp(19px, 4.5vw, 24px);
+}
+h3 {
+  font-size: clamp(16px, 3.5vw, 19px);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-chip);
+}
+
+/* Cible de pointage : 44px est le minimum recommande pour le doigt. */
+.tap {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Impression — utilisee pour la fiche de mesures.
+   Le choix retenu est l'impression navigateur plutot qu'une bibliotheque PDF
+   cote serveur : aucune dependance nouvelle a installer sur l'hebergement
+   mutualise, et le "Enregistrer en PDF" natif fonctionne aussi bien sur
+   Android et iOS que sur ordinateur.
+   ------------------------------------------------------------------------ */
+@media print {
+  :root,
+  :root:not([data-theme="light"]),
+  :root[data-theme="dark"] {
+    --bg-page: #ffffff;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --indigo-text: #1f2a44;
+    --text-secondary: #5b6472;
+    --border: #e5e1ee;
+    color-scheme: light;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: revert !important;
+  }
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+
+/* --- Ndop : la signature de Sur-MeZur ----------------------------------
+   Tissu royal des Grassfields de l'Ouest du Cameroun (réserves claires sur
+   indigo). Même carreau que la landing (landing/.../NdopMotif.tsx). Toujours
+   discret, jamais derrière un texte à lire ; purement décoratif.
+   ------------------------------------------------------------------------ */
+:root {
+  --ndop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='4' y='4' width='40' height='40'/%3E%3Cpath d='M4 4 44 44M44 4 4 44'/%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Crect x='52' y='52' width='40' height='40'/%3E%3Cpath d='M72 56 88 72 72 88 56 72Z'/%3E%3Cpath d='M52 14l8-8 8 8 8-8 8 8 8-8M52 34l8-8 8 8 8-8 8 8 8-8'/%3E%3Cpath d='M14 62a6 6 0 1 1 6 6 10 10 0 1 1-10-10M14 82h20'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='72' cy='72' r='3'/%3E%3Ccircle cx='12' cy='88' r='2'/%3E%3Ccircle cx='36' cy='88' r='2'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* Cartouche écru du logo en thème sombre (variables --logo-*) : classe posée sur
+   les images du logo ; .authLogo img en bénéficie sans classe. */
+.logoCartouche,
+.authLogo img {
+  background: var(--logo-bg);
+  padding: var(--logo-pad);
+  border-radius: var(--logo-radius);
+  box-sizing: content-box;
+}
+.logoCartoucheSm {
+  padding: var(--logo-pad-sm);
+  border-radius: 8px;
+}
+
+/* Bandeau de losanges et de points (26 px) : en tête de l'accueil client, un seul. */
+.ndop-ruban {
+  height: 26px;
+  background-color: var(--ndop-nuit);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M13 3 23 13 13 23 3 13Z' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3Ccircle cx='13' cy='13' r='2.2' fill='%23fff'/%3E%3C/svg%3E");
+  background-size: 26px 26px;
+  background-position: 0 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* En sombre le fond du bandeau se confond presque avec celui de l'écran (1,1:1) : filet. */
+:root[data-theme="dark"] .ndop-ruban {
+  border-bottom: 1px solid var(--border);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ndop-ruban {
+    border-bottom: 1px solid var(--border);
+  }
+}
+.ndop-band {
+  background: #14105c var(--ndop) 0 0 / 40px 40px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}

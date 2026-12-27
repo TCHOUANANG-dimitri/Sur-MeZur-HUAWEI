@@ -1,0 +1,143 @@
+{
+  "statut": "PROVISOIRE : liste de termes écrite par un agent, à relire par l'équipe (et la styliste pour les noms de vêtements). Ajouter un mot ici suffit : aucune modification du code.",
+  "version": "0.1-brouillon",
+  "notes": [
+    "Chaque famille a des valeurs ; chaque valeur a un libellé affiché (label) et des mots que la personne peut taper (mots). Les accents, majuscules et pluriels n'ont pas besoin d'être écrits : « Évasée » et « evasees » sont la même chose.",
+    "Un mot peut mener à plusieurs valeurs (« long » : cheville ou sol). Une expression de plusieurs mots est permise (« manches longues »).",
+    "Les valeurs (clés) sont celles de la fiche de vision (services/patrons/vision.py, catalogue_nommage.py). Les occasions sont celles du nommage : ceremonie, fete, soiree, vendredi, quotidien, bureau.",
+    "'idees' : mots proposés avant de taper, dans l'ordre de préférence ; ceux sans modèle publié sont sautés. Rien ici ne vient des recherches des utilisateurs."
+  ],
+  "familles": {
+    "categorie": {
+      "label": "Catégorie",
+      "valeurs": {
+        "kaba": {"label": "Kaba", "mots": ["kaba"]},
+        "boubou": {"label": "Boubou", "mots": ["boubou", "bubu"]},
+        "agbada": {"label": "Agbada", "mots": ["agbada", "grand boubou"]},
+        "kaftan_tunic": {"label": "Tunique", "mots": ["tunique", "senator", "jabador", "djellaba", "kaftan", "caftan"]},
+        "dress": {"label": "Robe", "mots": ["robe", "robes"]},
+        "skirt": {"label": "Jupe", "mots": ["jupe", "jupes"]},
+        "shirt": {"label": "Chemise", "mots": ["chemise", "chemises"]},
+        "top": {"label": "Haut", "mots": ["haut", "hauts", "top", "blouse", "chemisier"]},
+        "trousers": {"label": "Pantalon", "mots": ["pantalon", "pantalons"]}
+      }
+    },
+    "occasion": {
+      "label": "Occasion",
+      "valeurs": {
+        "ceremonie": {"label": "Cérémonie", "mots": ["ceremonie", "mariage", "grand mariage", "dot", "fiancailles", "tabaski", "aid", "intronisation", "ngondo", "couronnement"]},
+        "fete": {"label": "Fête", "mots": ["fete", "bapteme", "communion", "anniversaire", "noel", "paques", "reception", "culte", "dimanche"]},
+        "soiree": {"label": "Soirée", "mots": ["soiree", "gala", "cocktail", "bal", "reveillon"]},
+        "bureau": {"label": "Bureau", "mots": ["bureau", "travail", "afterwork", "reunion", "seminaire", "conference"]},
+        "quotidien": {"label": "Tous les jours", "mots": ["quotidien", "tous les jours", "marche", "balade", "week-end", "weekend", "decontracte", "promenade"]},
+        "vendredi": {"label": "Vendredi", "mots": ["vendredi", "priere", "mosquee"]}
+      }
+    },
+    "tissu": {
+      "label": "Tissu",
+      "valeurs": {
+        "wax_print": {"label": "Pagne (wax)", "mots": ["wax", "pagne", "ankara", "imprime", "african print"]},
+        "bazin": {"label": "Bazin", "mots": ["bazin", "getzner", "basin"]},
+        "lace": {"label": "Dentelle", "mots": ["dentelle", "lace", "guipure"]},
+        "satin": {"label": "Satin", "mots": ["satin", "soie"]},
+        "sequins": {"label": "Pailleté", "mots": ["paillete", "paillettes", "sequin", "sequins", "brillant"]},
+        "plain_cotton": {"label": "Coton uni", "mots": ["coton", "uni", "unie"]},
+        "denim": {"label": "Jean", "mots": ["jean", "denim"]},
+        "knit": {"label": "Maille", "mots": ["maille", "tricot"]}
+      }
+    },
+    "couleur": {
+      "label": "Couleur",
+      "valeurs": {
+        "black": {"label": "Noir", "mots": ["noir", "noire"]},
+        "white": {"label": "Blanc", "mots": ["blanc", "blanche"]},
+        "cream": {"label": "Crème", "mots": ["creme", "ecru", "ivoire"]},
+        "beige": {"label": "Beige", "mots": ["beige", "sable"]},
+        "brown": {"label": "Marron", "mots": ["marron", "brun", "chocolat", "cafe"]},
+        "red": {"label": "Rouge", "mots": ["rouge"]},
+        "burgundy": {"label": "Bordeaux", "mots": ["bordeaux", "grenat", "lie de vin"]},
+        "orange": {"label": "Orange", "mots": ["orange"]},
+        "yellow": {"label": "Jaune", "mots": ["jaune", "moutarde"]},
+        "gold": {"label": "Doré", "mots": ["dore", "doree", "or"]},
+        "green": {"label": "Vert", "mots": ["vert", "verte", "kaki"]},
+        "blue": {"label": "Bleu", "mots": ["bleu", "bleue", "turquoise"]},
+        "navy": {"label": "Bleu marine", "mots": ["marine", "bleu marine", "bleu nuit"]},
+        "purple": {"label": "Violet", "mots": ["violet", "violette", "mauve", "pourpre"]},
+        "pink": {"label": "Rose", "mots": ["rose", "fuchsia"]},
+        "grey": {"label": "Gris", "mots": ["gris", "grise"]},
+        "silver": {"label": "Argenté", "mots": ["argent", "argente", "argentee"]},
+        "multicolor": {"label": "Multicolore", "mots": ["multicolore", "colore", "coloree"]}
+      }
+    },
+    "coupe": {
+      "label": "Coupe",
+      "valeurs": {
+        "fitted": {"label": "Ajustée", "mots": ["ajuste", "ajustee", "cintre", "cintree", "moulant", "moulante", "pres du corps"]},
+        "straight": {"label": "Droite", "mots": ["droit", "droite"]},
+        "a_line": {"label": "Trapèze", "mots": ["trapeze", "evasement leger"]},
+        "flared": {"label": "Évasée", "mots": ["evase", "evasee", "svase", "svasee", "volante"]},
+        "loose": {"label": "Ample", "mots": ["ample", "large", "fluide", "oversize"]},
+        "tiered": {"label": "À étages", "mots": ["etage", "etages", "a etages", "tiers"]}
+      }
+    },
+    "longueur": {
+      "label": "Longueur",
+      "valeurs": {
+        "hip": {"label": "Courte", "mots": ["court", "courte", "aux hanches"]},
+        "thigh": {"label": "Mi-cuisse", "mots": ["mi-cuisse", "mi cuisse"]},
+        "knee": {"label": "Au genou", "mots": ["genou", "au genou"]},
+        "midi": {"label": "Mi-mollet", "mots": ["mi-mollet", "mi mollet", "midi", "mollet"]},
+        "ankle": {"label": "Cheville", "mots": ["cheville", "long", "longue"]},
+        "floor": {"label": "Longueur sol", "mots": ["sol", "au sol", "maxi", "long", "longue"]}
+      }
+    },
+    "manches": {
+      "label": "Manches",
+      "valeurs": {
+        "sleeveless": {"label": "Sans manches", "mots": ["sans manche", "sans manches", "debardeur", "bustier"]},
+        "short": {"label": "Manches courtes", "mots": ["manches courtes", "manche courte", "manches courte"]},
+        "elbow": {"label": "Manches au coude", "mots": ["manches au coude", "manches coude"]},
+        "three_quarter": {"label": "Manches trois-quarts", "mots": ["trois quarts", "trois-quarts", "manches trois quarts"]},
+        "long": {"label": "Manches longues", "mots": ["manches longues", "manche longue", "manches longue"]}
+      }
+    },
+    "encolure": {
+      "label": "Encolure",
+      "valeurs": {
+        "round": {"label": "Col rond", "mots": ["col rond", "encolure ronde"]},
+        "v": {"label": "Col en V", "mots": ["col v", "col en v", "decollete v"]},
+        "slit": {"label": "Col fendu", "mots": ["col fendu", "encolure fendue"]},
+        "square": {"label": "Col carré", "mots": ["col carre", "decollete carre"]},
+        "boat": {"label": "Col bateau", "mots": ["col bateau", "encolure bateau"]},
+        "shirt_collar": {"label": "Col chemise", "mots": ["col chemise"]},
+        "mandarin_collar": {"label": "Col officier", "mots": ["col officier", "col mao"]}
+      }
+    },
+    "detail": {
+      "label": "Détails",
+      "valeurs": {
+        "embroidery": {"label": "Brodé", "mots": ["brode", "brodee", "broderie"]},
+        "ruffles": {"label": "Volants", "mots": ["volant", "volants"]},
+        "puffed": {"label": "Manches bouffantes", "mots": ["bouffant", "bouffantes", "manches bouffantes", "manche bouffante"]},
+        "side_slit": {"label": "Fendu", "mots": ["fente", "fendu", "fendue"]},
+        "pleats": {"label": "Plissé", "mots": ["plisse", "plissee", "plis"]},
+        "yoke": {"label": "Empiècement", "mots": ["empiecement", "plastron"]}
+      }
+    }
+  },
+  "mots_vides": ["de", "du", "des", "la", "le", "les", "un", "une", "en", "au", "aux", "pour", "avec", "et", "a", "l", "d"],
+  "idees": ["kaba", "mariage", "dentelle", "wax", "robe", "fete", "boubou", "soiree", "bazin", "bureau", "tunique", "agbada", "satin", "jupe"],
+  "occasion_alias": {"quotidien_f": "quotidien"},
+  "dossiers": {
+    "_note": "Indices tirés du NOM de la catégorie du catalogue quand un modèle n'a pas de fiche (le dossier d'import donne seulement le type). Ne sert qu'à la catégorie et, pour la robe de soirée, à l'occasion.",
+    "kaba": {"categorie": ["kaba"]},
+    "robe de soiree": {"categorie": ["dress"], "occasion": ["soiree"]},
+    "robe": {"categorie": ["dress"]},
+    "jupe": {"categorie": ["skirt"]},
+    "pantalon": {"categorie": ["trousers"]},
+    "chemise": {"categorie": ["shirt"]},
+    "boubou": {"categorie": ["boubou"]},
+    "agbada": {"categorie": ["agbada"]},
+    "haut": {"categorie": ["top"]}
+  }
+}
