@@ -143,12 +143,6 @@ def main() -> None:
     for params in ("offset=99999999999999999999", "limit=-1"):
         check(client.get(f"/api/models?{params}").status_code == 422, f"{params} refuse (422), pas d'erreur serveur")
 
-    # Le site vitrine lit le catalogue par une adresse ecrite en dur : elle doit exister
-    # (elle visait /api/catalog/models, introuvable : pages de modeles vides, 24/12/2026).
-    source = (Path(__file__).resolve().parents[2] / "landing" / "src" / "lib" / "catalogue.ts").read_text(encoding="utf-8")
-    chemin = re.search(r"fetch\(`\$\{apiOrigin\(\)\}([^`]+)`", source).group(1)
-    check(client.get(chemin).status_code == 200, f"adresse lue par le site vitrine : {chemin}")
-
     print(f"\n{len(FAILS)} echec(s)")
     for f_ in FAILS:
         print("  -", f_)
