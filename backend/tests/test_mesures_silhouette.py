@@ -9,6 +9,7 @@ Usage (depuis backend/) :
     ./venv/Scripts/python.exe -m tests.test_mesures_silhouette
 """
 
+import copy
 import json
 import os
 import sys
@@ -74,9 +75,22 @@ check(not any(n.startswith("app.services.mesures_silhouette") for n in sys.modul
 import numpy as np  # noqa: E402
 
 from app.services.mesures_silhouette import estimation as E  # noqa: E402
+from app.services.mesures_silhouette import fusion, service  # noqa: E402
 from app.services.mesures_silhouette import lecture as L  # noqa: E402
-from app.services.mesures_silhouette import service  # noqa: E402
 from app.services.mesures_v4.definitions import mesures_du_sexe  # noqa: E402
+
+
+def prives(texte: str | None) -> None:
+    """Pose ou retire un fichier de decalages prives, dans le dossier jetable : celui de ce poste, s'il existe, n'est jamais lu ici."""
+    E.PRIVES = Path(_TMP) / "decalages_prives.json"
+    E.PRIVES.unlink(missing_ok=True)
+    if texte is not None:
+        E.PRIVES.write_text(texte, encoding="utf-8")
+    for f in (E.decalages_prives, E.calibrage, fusion.reglages):
+        f.cache_clear()
+
+
+prives(None)
 
 
 def dessin(vue: str, taille: float = 170.0, gras: float = 1.0, habit: float = 0.0, cmpx: float = 0.2):
@@ -164,13 +178,34 @@ usuel = E.mesurer(lectures(habit=3.0), 170, 70, "female", "usual")["data"]
 check(abs(large["tour_taille"] - usuel["tour_taille"]) < 6, "« fitted » declare a tort avec un habit ample : ecart borne")
 gros = E.mesurer(lectures(gras=1.25), 170, 95, "female")["data"]
 check(gros["tour_taille"] > tenues["usual"]["tour_taille"] + 8, "corps plus fort : tour de taille nettement plus grand")
-directes = {"tour_cou": 40.0}
-h = E.mesurer(lec, 170, 70, "male", directes=directes)
-regle = E.calibrage()["H"]["2"]["mesures"]["tour_cou"]
-if regle["calcul"] == "directe":
-    check(h["data"]["tour_cou"] == round(40.0 + regle["decalages"]["directe"], 1), "lecture directe recalee quand elle existe")
-    sans = E.mesurer(lec, 170, 70, "male")
-    check(sans["calculs"]["tour_cou"] == regle["repli"], "sans la chaine actuelle : repli sur la silhouette")
+# lecture directe de la chaine actuelle : aucune mesure ne s'en sert dans cette edition, le chemin est essaye avec un reglage fabrique
+cal = copy.deepcopy(E.calibrage())
+regle = cal["H"]["2"]["mesures"]["tour_cou"]
+regle["calcul"] = "directe"
+for champ, v in (("decalages", -1.5), ("marges", 1.0), ("au_metre", False)):
+    regle[champ]["directe"] = v
+h = E.mesurer(lec, 170, 70, "male", directes={"tour_cou": 40.0}, cal=cal)
+check(h["data"]["tour_cou"] == 38.5 and h["calculs"]["tour_cou"] == "directe", "lecture directe recalee quand elle existe")
+sans = E.mesurer(lec, 170, 70, "male", cal=cal)
+check(sans["calculs"]["tour_cou"] == regle["repli"], "sans la chaine actuelle : repli sur la silhouette")
+# EDITION HUAWEI : aucun chiffre tire de personnes. Le fichier facultatif des decalages prives est essaye avec des valeurs inventees
+check(all("corps virtuels" in json.loads((E.ICI / f).read_text(encoding="utf-8")).get("origine", "") for f in ("calibrage.json", "calibrage_fusion.json"))
+      and not (E.ICI / "calibrage_reseau.json").exists(), "reglages : origine « corps virtuels » ecrite dans les fichiers")
+regles = [r for s in "FH" for v in "23" for r in E.calibrage()[s][v]["mesures"].values()]
+check(not any(set(r) & {"n", "personnes"} for r in [E.calibrage()[s][v] for s in "FH" for v in "23"] + regles)
+      and all(x == 0 for r in regles for x in r["decalages"].values()), "reglages : ni effectif ni decalage appris sur des personnes")
+avant = E.mesurer(lec, 170, 70, "female")["data"]
+essai = {"methode": {s: copy.deepcopy(E.calibrage()[s]) for s in "FH"}}
+for r in essai["methode"]["F"]["2"]["mesures"].values():
+    r["decalages"] = dict.fromkeys(r["decalages"], 2.0)
+prives(json.dumps(essai))
+apres = E.mesurer(lec, 170, 70, "female")["data"]
+check(all(abs(b - a - 2) < .11 for k in avant for a, b in ([(avant[k]["genou"], apres[k]["genou"])] if isinstance(avant[k], dict) else [(avant[k], apres[k])])),
+      "decalages prives poses : appliques a chaque mesure")
+prives("{")
+check(E.mesurer(lec, 170, 70, "female")["data"] == avant, "decalages prives illisibles : ignores")
+prives(None)
+check(E.decalages_prives() == {} and E.mesurer(lec, 170, 70, "female")["data"] == avant, "decalages prives absents : corps virtuels seulement")
 
 print("3. Saisie : champ outfit et reglage")
 base_ok = dict(height_cm=170, weight_kg=70, gender="female")
@@ -409,7 +444,7 @@ if os.environ.get("SMZ_TESTS_VISION") == "1":
         check(all(v is not None for v in r["data"].values()), f"#{i} : {len(r['data'])} mesures en {temps[-1]:.1f} s")
         ecarts.append([abs(r["data"][k] - c["verite"][k]) for k in ("tour_poitrine", "tour_taille", "tour_bassin")])
     if ecarts:
-        # Les decalages sont appris sur des PERSONNES habillees : sur un mannequin nu l'ecart n'est pas une precision.
+        # Quatre corps seulement : un coup d'oeil, pas une precision.
         print("  ecart brut aux verites synthetiques (poitrine/taille/bassin, cm) :", np.mean(ecarts, 0).round(1))
         print(f"  temps par mesure : {np.mean(temps):.1f} s ; pic memoire : {chaine_v4._pic_memoire_mo()} Mo")
 

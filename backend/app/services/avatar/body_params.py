@@ -23,9 +23,8 @@ from dataclasses import dataclass, field
 #
 # La table précédente était saisie à la main et n'avait jamais été confrontée
 # aux données. Plusieurs entrées s'en écartaient assez pour saturer une cible
-# sur TOUS les sujets — la pire, `shoulder` à 45,6 cm, comparait une carrure
-# à une largeur bidéltoïdienne : le z-score tombait à -2,5, borné à
-# -1,0, et chaque avatar recevait les épaules les plus étroites possibles.
+# à chaque fois — la pire, `shoulder`, comparait une carrure à une largeur
+# bidéltoïdienne : chaque avatar recevait les épaules les plus étroites possibles.
 #
 # Tout ce qui suit est désormais calculé sur les CSV ANSUR II (4082 hommes,
 # 1986 femmes), à deux exceptions signalées ligne par ligne.

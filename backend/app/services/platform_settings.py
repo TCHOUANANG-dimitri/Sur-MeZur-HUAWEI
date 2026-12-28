@@ -38,8 +38,9 @@ DEFAULTS: dict[str, Any] = {
     # 24/12/2026 — calcul des 21/27 mesures, lu seulement si `mesures_v4` n'est pas "off" : "chaine" ou
     # "silhouette" (defaut ; services/mesures_silhouette, « le corps qui tient dans la silhouette »).
     "mesures_methode": "silhouette",
-    # 25/12/2026 (copie Huawei) — reseau de neurones entraine avec MindSpore, lu seulement avec la methode « silhouette » :
-    # "off", "comparaison" (calcule et garde pour l'administration, jamais montre) ou "actif" (entre dans le resultat).
+    # 25/12/2026, 28/12/2026 (copie Huawei) — reseau MindSpore et fusion bayesienne (mesures_silhouette/fusion.py), lus seulement
+    # avec la methode « silhouette » : "off", "comparaison" (calculee et gardee pour l'administration, jamais montree) ou "actif"
+    # (la fusion donne les valeurs et les marges). Sans MindSpore, la methode « silhouette » repond seule.
     "mesures_reseau": "off",
     # 13.8 — mode maintenance.
     "maintenance": {"enabled": False, "message": "Sur-MeZur est en maintenance. Merci de revenir dans quelques minutes."},

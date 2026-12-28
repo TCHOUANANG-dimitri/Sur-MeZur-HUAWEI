@@ -1,13 +1,15 @@
 """
 Calcul des mesures a partir des lectures de silhouettes.
 
-`base_mannequins.npz` : matrices precalculees sur 1 000 corps Anny par
-sexe (Anny, Naver, licence Apache-2.0) ; aucune donnee de personne. `calibrage.json` :
-decalages, marges et choix du calcul par mesure ; reglages agreges, aucune donnee individuelle.
+`base_mannequins.npz` (fabrique par scripts/fabriquer_base_silhouette.py) : matrices precalculees sur 1 000 corps Anny par
+sexe (Anny, Naver, licence Apache-2.0) ; aucune donnee de personne. `calibrage.json` (scripts/calibrer_fusion.py) :
+marges et choix du calcul par mesure, regles sur des corps virtuels gardes a part ; decalages nuls, aucun chiffre de personne.
+`decalages_prives.json`, facultatif et absent de ce depot : voir decalages_prives().
 """
 from __future__ import annotations
 
 import json
+import logging
 from functools import lru_cache
 from pathlib import Path
 
@@ -15,10 +17,11 @@ import numpy as np
 
 from . import lecture as L
 
+logger = logging.getLogger(__name__)
 ICI = Path(__file__).resolve().parent
+PRIVES = ICI / "decalages_prives.json"
 TENUES = ("fitted", "usual", "loose")
-# Tolerance au tissu selon la tenue declaree.
-# `fitted` et `loose` : essayes seulement sur des mannequins habilles par calcul, NON VALIDES sur des personnes.
+# Tolerance au tissu selon la tenue declaree, essayee sur des mannequins habilles par calcul.
 REGLAGES_TENUE = {
     "fitted": dict(m=(2.0, 2.0, 3.5), tau=1.0, neff=3.0, dedans=0.8),
     "usual": dict(m=(3.0, 3.0, 5.0), tau=1.5, neff=3.0, dedans=0.8),
@@ -41,8 +44,24 @@ def base() -> dict:
 
 
 @lru_cache(maxsize=1)
+def decalages_prives() -> dict:
+    """L'ecart habituel entre un metre ruban et la meme mesure prise sur un corps 3D ne s'apprend que sur des personnes mesurees, avec leur
+    accord. Qui en dispose pose ce fichier ici ; il est ignore par git et ne quitte pas son poste. D'origine il n'y en a pas : {}, et tout
+    vient des corps virtuels. Forme : {"methode": comme calibrage.json, "fusion": {sexe: {photos: {mesure: [biais des 3 sources]}}}}."""
+    if not PRIVES.exists():
+        return {}
+    try:
+        d = json.loads(PRIVES.read_text(encoding="utf-8"))
+    except ValueError as e:
+        logger.warning("decalages_prives.json illisible, ignore : %s", e)
+        return {}
+    logger.info("Decalages prives lus : ils remplacent les reglages des corps virtuels")
+    return d
+
+
+@lru_cache(maxsize=1)
 def calibrage() -> dict:
-    return json.loads((ICI / "calibrage.json").read_text(encoding="utf-8"))
+    return {**json.loads((ICI / "calibrage.json").read_text(encoding="utf-8")), **decalages_prives().get("methode", {})}
 
 
 def lettre(sexe: str) -> str:
@@ -77,9 +96,9 @@ def poids_mannequins(b: dict, x: np.ndarray, obs: np.ndarray, vues: tuple, tenue
     return w / w.sum()
 
 
-def silhouette(b: dict, taille: float, poids: float, obs: np.ndarray, reperes: np.ndarray | None, cp: np.ndarray,
-               avec_dos: bool, tenue: str = "usual") -> np.ndarray:
-    """Moyenne ponderee de toutes les colonnes. reperes : 16 nombres (face, dos) ou 8 (face)."""
+def loi_silhouette(b: dict, taille: float, poids: float, obs: np.ndarray, reperes: np.ndarray | None, cp: np.ndarray,
+                   avec_dos: bool, tenue: str = "usual") -> tuple[np.ndarray, np.ndarray]:
+    """Moyenne ponderee et dispersion (ecart-type, cm) de toutes les colonnes. reperes : 16 nombres (face, dos) ou 8 (face)."""
     x = G(taille, poids)
     w = poids_mannequins(b, x, obs, (1, 1 if avec_dos else 0, 1), tenue)
     lw = np.log(w + 1e-300)
@@ -89,7 +108,14 @@ def silhouette(b: dict, taille: float, poids: float, obs: np.ndarray, reperes: n
         lw = lw - .5 * d.sum(1)
     w = np.exp(lw - lw.max())
     w /= w.sum()
-    return x @ b["cY"] + w @ b["rY"]
+    ecart = w @ b["rY"]
+    return x @ b["cY"] + ecart, np.sqrt(np.clip(w @ (b["rY"] - ecart) ** 2, 0, None))
+
+
+def silhouette(b: dict, taille: float, poids: float, obs: np.ndarray, reperes: np.ndarray | None, cp: np.ndarray,
+               avec_dos: bool, tenue: str = "usual") -> np.ndarray:
+    """La moyenne seule."""
+    return loi_silhouette(b, taille, poids, obs, reperes, cp, avec_dos, tenue)[0]
 
 
 def preparer(lectures: dict, taille: float) -> tuple[np.ndarray, np.ndarray, bool]:

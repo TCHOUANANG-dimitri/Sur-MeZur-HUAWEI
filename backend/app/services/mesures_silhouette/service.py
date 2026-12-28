@@ -90,33 +90,38 @@ def prechauffer_reseau() -> None:
         reseau.prechauffer()
 
 
-def comparer_reseau(lectures: dict, taille_cm: float, poids_kg: float, sexe: str, res: dict) -> dict | None:
-    """Reseau MindSpore (reglage `mesures_reseau`) : {moteur, mesures, ecarts, part, melees}. « comparaison » : `res` n'est pas
-    touche ; « actif » : le reseau entre dans `res` (reseau.meler). Une panne ne touche jamais la mesure : elle est journalisee
-    et rend None."""
+def fusionner(lectures: dict, taille_cm: float, poids_kg: float, sexe: str, res: dict) -> dict | None:
+    """Reseau et fusion bayesienne avec MindSpore (fusion.py), selon le reglage `mesures_reseau`. « comparaison » : `res` n'est pas
+    touche ; « actif » : la fusion remplace les valeurs et les marges de `res`. -> {moteur, mesures, marges, marges_95, poids, reseau,
+    ecarts, melees}. MindSpore absent ou en panne : None, et `res` reste le resultat de la methode « silhouette »."""
     from app.services.chaine_v4 import mode_reseau
 
-    reglage, data = mode_reseau(), res["data"]
+    reglage = mode_reseau()
     if reglage == "off":
         return None
     try:
-        from . import reseau
+        from . import fusion, reseau
 
         moteur = reseau.moteur()
-        try:
-            mesures = reseau.mesurer(lectures, taille_cm, poids_kg, sexe, moteur_=moteur)
-        except Exception:
-            if moteur == "numpy":
-                raise
-            logger.exception("MindSpore en panne : meme reseau calcule avec NumPy")
-            moteur = "numpy"
-            mesures = reseau.mesurer(lectures, taille_cm, poids_kg, sexe, moteur_=moteur)
-        ecarts = {k: round(v - _scalaire(data[k]), 1) for k, v in mesures.items() if _scalaire(data.get(k)) is not None}
-        melees = reseau.meler(res, mesures) if reglage == "actif" else []
-        return {"moteur": moteur, "mesures": mesures, "ecarts": ecarts, "part": reseau.PART if melees else 0.0,
-                "melees": melees}
+        if moteur is None:
+            logger.info("MindSpore absent (SMZ_MINDSPORE_PYTHON) : la methode silhouette repond seule")
+            return None
+        avant = {k: _scalaire(v) for k, v in res["data"].items()}
+        f = fusion.calculer(lectures, taille_cm, poids_kg, sexe, res["tenue"], moteur)
+        par_mesure = lambda v, n=1: {k: round(float(x), n) for k, x in zip(f["cles"], v)}
+        return {
+            "moteur": moteur,
+            "mesures": par_mesure(f["valeurs"]),
+            # marges DU CALCUL, constatees sur des corps virtuels ; sur une vraie personne l'ecart avec le ruban peut etre plus grand
+            "marges": par_mesure(f["dispersions"]),                 # environ 68 % des corps virtuels de controle
+            "marges_95": par_mesure(2 * f["dispersions"]),          # environ 95 %
+            "poids": {k: dict(zip(fusion.SOURCES, (round(float(x), 2) for x in p))) for k, p in zip(f["cles"], f["poids"])},
+            "reseau": par_mesure(f["reseau"]),
+            "ecarts": {k: round(float(y) - avant[k], 1) for k, y in zip(f["cles"], f["valeurs"]) if avant.get(k) is not None},
+            "melees": fusion.appliquer(res, f, E.lettre(sexe)) if reglage == "actif" else [],
+        }
     except Exception:
-        logger.exception("Reseau MindSpore en erreur : la methode repond seule")
+        logger.exception("Fusion MindSpore en erreur : la methode silhouette repond seule")
         return None
 
 
@@ -150,7 +155,7 @@ def analyser(face: str | Path, profil: str | Path | None, dos: str | Path | None
     elif indice < ETROITE_CM:
         avertissements.append(diag.probleme("infos_a_verifier", "infos", False))
     res = E.mesurer(lectures, taille_cm, poids_kg, sexe, tenue, (chaine or {}).get("data"))
-    rn = comparer_reseau(lectures, taille_cm, poids_kg, sexe, res)          # avant le plan : il affiche les valeurs finales
+    fusion = fusionner(lectures, taille_cm, poids_kg, sexe, res)          # avant le plan : il affiche les valeurs finales
     from app.services.chaine_v4 import _pic_memoire_mo
 
     return {
@@ -160,7 +165,7 @@ def analyser(face: str | Path, profil: str | Path | None, dos: str | Path | None
         "vues": sorted(lectures),
         "avertissements": avertissements,
         "indice_ampleur": round(indice, 1),
-        "reseau": rn,
+        "reseau": fusion,
         "duree_s": round(time.perf_counter() - t0 + float((chaine or {}).get("duree_s") or 0.0), 1),
         "pic_memoire_mo": _pic_memoire_mo(),
     }

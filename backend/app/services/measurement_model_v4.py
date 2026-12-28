@@ -51,7 +51,7 @@ WEIGHT_BOUNDS_KG = (35.0, 200.0)
 #
 # Le corps humain est PLUS rond que l'ellipse → facteur > 1.
 # Ces facteurs sont MOINS dépendants de la population que la différence
-# absolue (qui varie de +10 cm chez ANSUR à +2 cm chez des sujets plus minces).
+# absolue, qui change avec la corpulence de la population.
 #
 # Pourquoi ça marche : le facteur encode la "rondeur" du corps, qui est
 # un paramètre de forme relativement stable. Un corps plus rond s'écarte

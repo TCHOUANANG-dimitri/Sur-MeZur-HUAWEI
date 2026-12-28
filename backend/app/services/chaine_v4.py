@@ -17,8 +17,8 @@ chaine 21/27 est toujours calculee, pour les emplacements du plan et quelques le
 Une panne de cette chaine ne doit JAMAIS faire echouer une mesure par ailleurs reussie : toute erreur est journalisee
 et la mesure est enregistree sans les champs v4.
 
-ATTENTION : la methode « chaine » n'est calibree sur AUCUNE vraie personne (corps synthetiques seulement) ; « silhouette »
-est reglee sur un petit groupe de volontaires.
+ATTENTION : dans cette edition (Huawei), les deux methodes sont reglees sur des corps synthetiques seulement ; aucune precision sur
+de vraies personnes n'est publiee.
 """
 from __future__ import annotations
 
@@ -69,7 +69,7 @@ def methode() -> str:
 
 
 def mode_reseau() -> str:
-    """Reseau MindSpore (mesures_silhouette/reseau.py) : off, comparaison (jamais montre) ou actif (entre dans le resultat)."""
+    """Fusion avec le reseau MindSpore (mesures_silhouette/fusion.py) : off, comparaison (jamais montree) ou actif."""
     try:
         m = get_setting("mesures_reseau")
     except Exception:

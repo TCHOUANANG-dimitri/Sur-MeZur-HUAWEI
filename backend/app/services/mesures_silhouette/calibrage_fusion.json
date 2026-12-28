@@ -1,0 +1,1844 @@
+{
+ "origine": "corps virtuels 3D Anny seulement (scripts/calibrer_fusion.py) ; aucun chiffre ne vient d'une personne",
+ "part_max": 0.6,
+ "ecart_dispersion": [
+  0.7,
+  1.4
+ ],
+ "F": {
+  "2": {
+   "tour_cou": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.371,
+     0.396,
+     0.403
+    ],
+    "typique": [
+     1.614,
+     1.587,
+     1.521
+    ],
+    "commune": 1.618,
+    "au_metre": false
+   },
+   "largeur_epaules": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.789,
+     0.729,
+     0.457
+    ],
+    "typique": [
+     2.205,
+     2.157,
+     1.83
+    ],
+    "commune": 1.943,
+    "au_metre": false
+   },
+   "longueur_epaule": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.789,
+     0.729,
+     0.457
+    ],
+    "typique": [
+     2.205,
+     2.157,
+     1.83
+    ],
+    "commune": 1.943,
+    "au_metre": false
+   },
+   "carrure_devant": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.53,
+     0.488,
+     0.363
+    ],
+    "typique": [
+     1.688,
+     1.588,
+     1.526
+    ],
+    "commune": 1.578,
+    "au_metre": false
+   },
+   "carrure_dos": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.495,
+     0.574,
+     0.343
+    ],
+    "typique": [
+     1.752,
+     1.737,
+     1.482
+    ],
+    "commune": 1.457,
+    "au_metre": false
+   },
+   "longueur_manche": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.096,
+     0.106,
+     0.117
+    ],
+    "typique": [
+     0.441,
+     0.441,
+     0.293
+    ],
+    "commune": 0.309,
+    "au_metre": false
+   },
+   "tour_biceps": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.655,
+     0.775,
+     0.462
+    ],
+    "typique": [
+     1.71,
+     1.622,
+     1.549
+    ],
+    "commune": 1.974,
+    "au_metre": false
+   },
+   "tour_poignet": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.38,
+     0.414,
+     0.216
+    ],
+    "typique": [
+     0.888,
+     0.839,
+     0.775
+    ],
+    "commune": 0.915,
+    "au_metre": false
+   },
+   "tour_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.911,
+     1.579,
+     1.317
+    ],
+    "typique": [
+     3.856,
+     3.48,
+     3.431
+    ],
+    "commune": 5.69,
+    "au_metre": true
+   },
+   "tour_dessus_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.875,
+     1.581,
+     1.065
+    ],
+    "typique": [
+     4.242,
+     4.207,
+     3.712
+    ],
+    "commune": 4.595,
+    "au_metre": true
+   },
+   "tour_dessous_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.185,
+     2.014,
+     1.103
+    ],
+    "typique": [
+     4.424,
+     4.459,
+     4.079
+    ],
+    "commune": 4.65,
+    "au_metre": true
+   },
+   "ecart_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.526,
+     0.659,
+     0.443
+    ],
+    "typique": [
+     1.862,
+     1.825,
+     1.791
+    ],
+    "commune": 1.916,
+    "au_metre": false
+   },
+   "hauteur_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.076,
+     1.051,
+     0.447
+    ],
+    "typique": [
+     2.147,
+     1.974,
+     1.664
+    ],
+    "commune": 1.807,
+    "au_metre": false
+   },
+   "hauteur_dessus_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.061,
+     1.057,
+     0.667
+    ],
+    "typique": [
+     3.069,
+     2.841,
+     2.576
+    ],
+    "commune": 2.825,
+    "au_metre": false
+   },
+   "hauteur_dessous_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.619,
+     0.758,
+     0.58
+    ],
+    "typique": [
+     2.159,
+     2.065,
+     1.891
+    ],
+    "commune": 2.28,
+    "au_metre": false
+   },
+   "tour_taille": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.327,
+     1.814,
+     0.871
+    ],
+    "typique": [
+     3.111,
+     2.848,
+     2.802
+    ],
+    "commune": 3.601,
+    "au_metre": false
+   },
+   "longueur_devant": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.614,
+     1.126,
+     0.711
+    ],
+    "typique": [
+     2.581,
+     2.548,
+     2.332
+    ],
+    "commune": 2.53,
+    "au_metre": false
+   },
+   "longueur_dos": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.767,
+     0.916,
+     0.659
+    ],
+    "typique": [
+     2.656,
+     2.535,
+     2.415
+    ],
+    "commune": 2.856,
+    "au_metre": false
+   },
+   "tour_bassin": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.705,
+     1.476,
+     1.036
+    ],
+    "typique": [
+     2.935,
+     2.713,
+     2.855
+    ],
+    "commune": 4.417,
+    "au_metre": true
+   },
+   "hauteur_bassin": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.301,
+     1.237,
+     0.539
+    ],
+    "typique": [
+     2.483,
+     2.369,
+     1.684
+    ],
+    "commune": 2.166,
+    "au_metre": false
+   },
+   "hauteur_fessier": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.498,
+     1.232,
+     0.685
+    ],
+    "typique": [
+     3.144,
+     2.994,
+     2.559
+    ],
+    "commune": 2.826,
+    "au_metre": false
+   },
+   "hauteur_braguette": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.735,
+     1.779,
+     0.707
+    ],
+    "typique": [
+     3.468,
+     3.376,
+     1.884
+    ],
+    "commune": 2.838,
+    "au_metre": false
+   },
+   "longueur_jupe": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.552,
+     0.67,
+     0.29
+    ],
+    "typique": [
+     1.378,
+     1.339,
+     0.566
+    ],
+    "commune": 1.152,
+    "au_metre": false
+   },
+   "longueur_pantalon": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.788,
+     0.793,
+     0.355
+    ],
+    "typique": [
+     1.581,
+     1.456,
+     1.256
+    ],
+    "commune": 1.45,
+    "au_metre": false
+   },
+   "tour_cuisse": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.173,
+     1.403,
+     0.666
+    ],
+    "typique": [
+     3.41,
+     3.264,
+     2.895
+    ],
+    "commune": 2.773,
+    "au_metre": false
+   },
+   "hauteur_cuisse": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.209,
+     0.264,
+     0.173
+    ],
+    "typique": [
+     0.557,
+     0.588,
+     0.296
+    ],
+    "commune": 0.408,
+    "au_metre": false
+   },
+   "tour_cheville": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.431,
+     0.388,
+     0.229
+    ],
+    "typique": [
+     1.008,
+     0.956,
+     0.896
+    ],
+    "commune": 0.97,
+    "au_metre": false
+   }
+  },
+  "3": {
+   "tour_cou": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.373,
+     0.495,
+     0.433
+    ],
+    "typique": [
+     1.614,
+     1.569,
+     1.521
+    ],
+    "commune": 1.613,
+    "au_metre": false
+   },
+   "largeur_epaules": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.867,
+     0.756,
+     0.457
+    ],
+    "typique": [
+     2.205,
+     2.092,
+     1.83
+    ],
+    "commune": 1.912,
+    "au_metre": false
+   },
+   "longueur_epaule": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.867,
+     0.756,
+     0.457
+    ],
+    "typique": [
+     2.205,
+     2.092,
+     1.83
+    ],
+    "commune": 1.912,
+    "au_metre": false
+   },
+   "carrure_devant": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.582,
+     0.48,
+     0.362
+    ],
+    "typique": [
+     1.688,
+     1.523,
+     1.526
+    ],
+    "commune": 1.561,
+    "au_metre": false
+   },
+   "carrure_dos": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.52,
+     0.636,
+     0.345
+    ],
+    "typique": [
+     1.752,
+     1.711,
+     1.482
+    ],
+    "commune": 1.451,
+    "au_metre": false
+   },
+   "longueur_manche": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.103,
+     0.121,
+     0.123
+    ],
+    "typique": [
+     0.441,
+     0.419,
+     0.293
+    ],
+    "commune": 0.307,
+    "au_metre": false
+   },
+   "tour_biceps": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.745,
+     0.859,
+     0.463
+    ],
+    "typique": [
+     1.71,
+     1.607,
+     1.549
+    ],
+    "commune": 1.944,
+    "au_metre": false
+   },
+   "tour_poignet": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.433,
+     0.376,
+     0.213
+    ],
+    "typique": [
+     0.888,
+     0.8,
+     0.775
+    ],
+    "commune": 0.892,
+    "au_metre": false
+   },
+   "tour_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     3.006,
+     1.628,
+     1.316
+    ],
+    "typique": [
+     3.856,
+     3.386,
+     3.431
+    ],
+    "commune": 5.647,
+    "au_metre": true
+   },
+   "tour_dessus_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.049,
+     1.457,
+     1.058
+    ],
+    "typique": [
+     4.242,
+     4.117,
+     3.712
+    ],
+    "commune": 4.524,
+    "au_metre": true
+   },
+   "tour_dessous_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.348,
+     2.371,
+     1.177
+    ],
+    "typique": [
+     4.424,
+     4.417,
+     4.079
+    ],
+    "commune": 4.62,
+    "au_metre": true
+   },
+   "ecart_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.581,
+     0.761,
+     0.446
+    ],
+    "typique": [
+     1.862,
+     1.808,
+     1.791
+    ],
+    "commune": 1.903,
+    "au_metre": false
+   },
+   "hauteur_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.089,
+     1.081,
+     0.449
+    ],
+    "typique": [
+     2.147,
+     1.924,
+     1.664
+    ],
+    "commune": 1.804,
+    "au_metre": false
+   },
+   "hauteur_dessus_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.069,
+     1.157,
+     0.671
+    ],
+    "typique": [
+     3.069,
+     2.799,
+     2.576
+    ],
+    "commune": 2.827,
+    "au_metre": false
+   },
+   "hauteur_dessous_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.636,
+     0.868,
+     0.583
+    ],
+    "typique": [
+     2.159,
+     2.061,
+     1.891
+    ],
+    "commune": 2.281,
+    "au_metre": false
+   },
+   "tour_taille": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.553,
+     1.957,
+     0.871
+    ],
+    "typique": [
+     3.111,
+     2.74,
+     2.802
+    ],
+    "commune": 3.513,
+    "au_metre": false
+   },
+   "longueur_devant": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.619,
+     1.306,
+     0.788
+    ],
+    "typique": [
+     2.581,
+     2.528,
+     2.332
+    ],
+    "commune": 2.514,
+    "au_metre": false
+   },
+   "longueur_dos": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.89,
+     1.025,
+     0.66
+    ],
+    "typique": [
+     2.656,
+     2.481,
+     2.415
+    ],
+    "commune": 2.824,
+    "au_metre": false
+   },
+   "tour_bassin": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.885,
+     1.819,
+     1.04
+    ],
+    "typique": [
+     2.935,
+     2.606,
+     2.855
+    ],
+    "commune": 4.35,
+    "au_metre": true
+   },
+   "hauteur_bassin": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.349,
+     1.323,
+     0.541
+    ],
+    "typique": [
+     2.483,
+     2.272,
+     1.684
+    ],
+    "commune": 2.14,
+    "au_metre": false
+   },
+   "hauteur_fessier": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.574,
+     1.397,
+     0.768
+    ],
+    "typique": [
+     3.144,
+     2.892,
+     2.559
+    ],
+    "commune": 2.789,
+    "au_metre": false
+   },
+   "hauteur_braguette": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.813,
+     1.834,
+     0.708
+    ],
+    "typique": [
+     3.468,
+     3.151,
+     1.884
+    ],
+    "commune": 2.794,
+    "au_metre": false
+   },
+   "longueur_jupe": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.565,
+     0.707,
+     0.291
+    ],
+    "typique": [
+     1.378,
+     1.273,
+     0.566
+    ],
+    "commune": 1.148,
+    "au_metre": false
+   },
+   "longueur_pantalon": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.83,
+     0.877,
+     0.357
+    ],
+    "typique": [
+     1.581,
+     1.378,
+     1.256
+    ],
+    "commune": 1.429,
+    "au_metre": false
+   },
+   "tour_cuisse": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.25,
+     1.552,
+     0.67
+    ],
+    "typique": [
+     3.41,
+     3.167,
+     2.895
+    ],
+    "commune": 2.744,
+    "au_metre": false
+   },
+   "hauteur_cuisse": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.214,
+     0.305,
+     0.176
+    ],
+    "typique": [
+     0.557,
+     0.556,
+     0.296
+    ],
+    "commune": 0.409,
+    "au_metre": false
+   },
+   "tour_cheville": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.483,
+     0.352,
+     0.226
+    ],
+    "typique": [
+     1.008,
+     0.91,
+     0.896
+    ],
+    "commune": 0.945,
+    "au_metre": false
+   }
+  }
+ },
+ "H": {
+  "2": {
+   "tour_cou": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.734,
+     0.843,
+     0.419
+    ],
+    "typique": [
+     1.937,
+     1.832,
+     1.595
+    ],
+    "commune": 1.74,
+    "au_metre": false
+   },
+   "largeur_epaules": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.332,
+     1.262,
+     0.779
+    ],
+    "typique": [
+     3.662,
+     3.417,
+     2.647
+    ],
+    "commune": 3.188,
+    "au_metre": false
+   },
+   "longueur_epaule": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.332,
+     1.262,
+     0.779
+    ],
+    "typique": [
+     3.662,
+     3.417,
+     2.647
+    ],
+    "commune": 3.188,
+    "au_metre": false
+   },
+   "carrure_devant": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.823,
+     1.129,
+     0.598
+    ],
+    "typique": [
+     2.719,
+     2.392,
+     2.056
+    ],
+    "commune": 2.427,
+    "au_metre": false
+   },
+   "longueur_manche": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.197,
+     0.176,
+     0.124
+    ],
+    "typique": [
+     0.495,
+     0.485,
+     0.428
+    ],
+    "commune": 0.43,
+    "au_metre": false
+   },
+   "tour_biceps": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.051,
+     1.158,
+     0.429
+    ],
+    "typique": [
+     2.312,
+     2.202,
+     1.455
+    ],
+    "commune": 1.712,
+    "au_metre": false
+   },
+   "tour_poignet": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.253,
+     0.317,
+     0.121
+    ],
+    "typique": [
+     0.545,
+     0.544,
+     0.383
+    ],
+    "commune": 0.484,
+    "au_metre": false
+   },
+   "tour_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.337,
+     1.466,
+     1.152
+    ],
+    "typique": [
+     3.15,
+     2.954,
+     3.103
+    ],
+    "commune": 5.004,
+    "au_metre": true
+   },
+   "hauteur_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.256,
+     0.314,
+     0.122
+    ],
+    "typique": [
+     0.525,
+     0.51,
+     0.399
+    ],
+    "commune": 0.483,
+    "au_metre": false
+   },
+   "tour_taille": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.795,
+     2.022,
+     0.849
+    ],
+    "typique": [
+     3.182,
+     2.808,
+     2.613
+    ],
+    "commune": 3.423,
+    "au_metre": false
+   },
+   "longueur_devant": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.979,
+     1.054,
+     0.495
+    ],
+    "typique": [
+     2.06,
+     1.909,
+     1.807
+    ],
+    "commune": 2.058,
+    "au_metre": false
+   },
+   "longueur_dos": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.054,
+     1.114,
+     0.497
+    ],
+    "typique": [
+     1.982,
+     1.836,
+     1.657
+    ],
+    "commune": 2.053,
+    "au_metre": false
+   },
+   "tour_bassin": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.73,
+     1.532,
+     0.968
+    ],
+    "typique": [
+     2.646,
+     2.563,
+     2.933
+    ],
+    "commune": 4.15,
+    "au_metre": false
+   },
+   "hauteur_bassin": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.233,
+     0.872,
+     0.513
+    ],
+    "typique": [
+     2.012,
+     1.978,
+     1.704
+    ],
+    "commune": 2.142,
+    "au_metre": false
+   },
+   "hauteur_braguette": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.289,
+     1.074,
+     0.551
+    ],
+    "typique": [
+     2.478,
+     2.341,
+     1.678
+    ],
+    "commune": 2.283,
+    "au_metre": false
+   },
+   "longueur_haut": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.2,
+     0.827,
+     0.565
+    ],
+    "typique": [
+     2.156,
+     2.03,
+     1.918
+    ],
+    "commune": 2.419,
+    "au_metre": false
+   },
+   "longueur_pantalon": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.655,
+     0.715,
+     0.395
+    ],
+    "typique": [
+     1.655,
+     1.603,
+     1.262
+    ],
+    "commune": 1.675,
+    "au_metre": false
+   },
+   "tour_cuisse": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.279,
+     1.312,
+     0.647
+    ],
+    "typique": [
+     3.132,
+     2.987,
+     2.496
+    ],
+    "commune": 2.677,
+    "au_metre": false
+   },
+   "hauteur_cuisse": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.176,
+     0.186,
+     0.12
+    ],
+    "typique": [
+     0.521,
+     0.48,
+     0.386
+    ],
+    "commune": 0.475,
+    "au_metre": false
+   },
+   "hauteur_genou": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.99,
+     0.75,
+     0.452
+    ],
+    "typique": [
+     1.915,
+     1.836,
+     1.572
+    ],
+    "commune": 1.892,
+    "au_metre": false
+   },
+   "tour_cheville": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.114,
+     0.16,
+     0.083
+    ],
+    "typique": [
+     0.363,
+     0.352,
+     0.328
+    ],
+    "commune": 0.351,
+    "au_metre": false
+   }
+  },
+  "3": {
+   "tour_cou": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.765,
+     0.826,
+     0.42
+    ],
+    "typique": [
+     1.937,
+     1.719,
+     1.595
+    ],
+    "commune": 1.743,
+    "au_metre": false
+   },
+   "largeur_epaules": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.582,
+     0.862,
+     0.763
+    ],
+    "typique": [
+     3.662,
+     3.107,
+     2.647
+    ],
+    "commune": 3.028,
+    "au_metre": false
+   },
+   "longueur_epaule": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.582,
+     0.862,
+     0.763
+    ],
+    "typique": [
+     3.662,
+     3.107,
+     2.647
+    ],
+    "commune": 3.028,
+    "au_metre": false
+   },
+   "carrure_devant": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.01,
+     0.842,
+     0.584
+    ],
+    "typique": [
+     2.719,
+     2.169,
+     2.056
+    ],
+    "commune": 2.305,
+    "au_metre": false
+   },
+   "longueur_manche": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.206,
+     0.183,
+     0.136
+    ],
+    "typique": [
+     0.495,
+     0.462,
+     0.428
+    ],
+    "commune": 0.43,
+    "au_metre": false
+   },
+   "tour_biceps": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.114,
+     1.213,
+     0.433
+    ],
+    "typique": [
+     2.312,
+     2.042,
+     1.455
+    ],
+    "commune": 1.694,
+    "au_metre": false
+   },
+   "tour_poignet": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.265,
+     0.314,
+     0.122
+    ],
+    "typique": [
+     0.545,
+     0.539,
+     0.383
+    ],
+    "commune": 0.482,
+    "au_metre": false
+   },
+   "tour_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     2.539,
+     1.334,
+     1.152
+    ],
+    "typique": [
+     3.15,
+     2.853,
+     3.103
+    ],
+    "commune": 4.957,
+    "au_metre": true
+   },
+   "hauteur_poitrine": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.262,
+     0.319,
+     0.123
+    ],
+    "typique": [
+     0.525,
+     0.47,
+     0.399
+    ],
+    "commune": 0.485,
+    "au_metre": false
+   },
+   "tour_taille": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.943,
+     1.893,
+     0.844
+    ],
+    "typique": [
+     3.182,
+     2.674,
+     2.613
+    ],
+    "commune": 3.37,
+    "au_metre": false
+   },
+   "longueur_devant": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.052,
+     1.0,
+     0.495
+    ],
+    "typique": [
+     2.06,
+     1.832,
+     1.807
+    ],
+    "commune": 2.042,
+    "au_metre": false
+   },
+   "longueur_dos": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.131,
+     1.056,
+     0.495
+    ],
+    "typique": [
+     1.982,
+     1.73,
+     1.657
+    ],
+    "commune": 2.029,
+    "au_metre": false
+   },
+   "tour_bassin": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.875,
+     1.66,
+     0.976
+    ],
+    "typique": [
+     2.646,
+     2.481,
+     2.933
+    ],
+    "commune": 4.13,
+    "au_metre": false
+   },
+   "hauteur_bassin": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.319,
+     0.818,
+     0.513
+    ],
+    "typique": [
+     2.012,
+     1.885,
+     1.704
+    ],
+    "commune": 2.112,
+    "au_metre": false
+   },
+   "hauteur_braguette": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.387,
+     1.118,
+     0.553
+    ],
+    "typique": [
+     2.478,
+     2.174,
+     1.678
+    ],
+    "commune": 2.251,
+    "au_metre": false
+   },
+   "longueur_haut": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.279,
+     0.836,
+     0.567
+    ],
+    "typique": [
+     2.156,
+     1.926,
+     1.918
+    ],
+    "commune": 2.403,
+    "au_metre": false
+   },
+   "longueur_pantalon": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.687,
+     0.725,
+     0.398
+    ],
+    "typique": [
+     1.655,
+     1.531,
+     1.262
+    ],
+    "commune": 1.679,
+    "au_metre": false
+   },
+   "tour_cuisse": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.395,
+     1.347,
+     0.689
+    ],
+    "typique": [
+     3.132,
+     2.771,
+     2.496
+    ],
+    "commune": 2.648,
+    "au_metre": false
+   },
+   "hauteur_cuisse": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.189,
+     0.2,
+     0.122
+    ],
+    "typique": [
+     0.521,
+     0.427,
+     0.386
+    ],
+    "commune": 0.475,
+    "au_metre": false
+   },
+   "hauteur_genou": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     1.079,
+     0.723,
+     0.452
+    ],
+    "typique": [
+     1.915,
+     1.731,
+     1.572
+    ],
+    "commune": 1.862,
+    "au_metre": false
+   },
+   "tour_cheville": {
+    "biais": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "propre": [
+     0.121,
+     0.159,
+     0.083
+    ],
+    "typique": [
+     0.363,
+     0.344,
+     0.328
+    ],
+    "commune": 0.352,
+    "au_metre": false
+   }
+  }
+ }
+}

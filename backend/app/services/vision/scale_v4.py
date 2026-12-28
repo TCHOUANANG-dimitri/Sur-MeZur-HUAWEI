@@ -7,7 +7,7 @@ le client**, seule grandeur reelle connue avec certitude.
 
 AMÉLIORATION V4 : Calibration multi-points
 -------------------------------------------
-Le ratio fixe NOSE_HEIGHT_RATIO=0.932 varie de 0.91 a 0.95 selon les sujets.
+Le ratio fixe NOSE_HEIGHT_RATIO=0.932 change d'une personne a l'autre.
 Une erreur de 2% sur l'echelle = 2% d'erreur sur CHAQUE mesure.
 
 Solution : calibrer l'echelle a partir de PLUSIEURS landmarks MediaPipe,

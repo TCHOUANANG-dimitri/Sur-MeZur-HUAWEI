@@ -7,6 +7,7 @@ sexe ramenes a la taille et au poids de la personne, moyenne de ceux qui tiennen
 Methode par defaut depuis le 25/12/2026. Lue seulement si le reglage `mesures_v4` n'est pas « off » ET si `mesures_methode` vaut « silhouette »
 (voir services/chaine_v4.py). Rien ici n'est importe sinon.
 
-LIMITES : reglee sur un petit groupe de volontaires ; les reglages de tenue « fitted » et « loose » n'ont ete essayes que
-sur des mannequins habilles par calcul ; les marges sont celles de ce petit groupe.
+EDITION HUAWEI : tous les reglages (marges, choix par mesure, fusion) viennent de CORPS VIRTUELS habilles par calcul
+(scripts/calibrer_fusion.py). Aucun chiffre ne vient d'une personne. Les marges valent donc pour des corps virtuels ; la precision
+sur de vraies personnes n'est pas publiee.
 """

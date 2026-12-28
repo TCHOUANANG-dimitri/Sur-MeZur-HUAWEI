@@ -32,3 +32,6 @@ backend/protected_store/
 backend/avatar_store/
 backend/dataset_store/
 donnees_locales/
+
+# Decalages appris sur des personnes mesurees au ruban, facultatifs : ils ne quittent pas le poste qui les a.
+backend/app/services/mesures_silhouette/decalages_prives.json

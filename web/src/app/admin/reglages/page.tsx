@@ -50,6 +50,9 @@ export default function SettingsPage() {
         <Panel title={labels.mesures_v4 ?? "Mesures 21 (homme) / 27 (femme)"}>
           <MesuresV4Row value={String(values.mesures_v4 ?? "actif")} onSave={(v) => void save("mesures_v4", v)} saving={saving === "mesures_v4"} />
         </Panel>
+        <Panel title="Fusion bayésienne (réseau MindSpore)">
+          <FusionRow value={String(values.mesures_reseau ?? "actif")} onSave={(v) => void save("mesures_reseau", v)} saving={saving === "mesures_reseau"} />
+        </Panel>
         <Panel title="Maintenance">
           <MaintenanceRow value={(values.maintenance ?? {}) as Record<string, unknown>} onSave={(v) => void save("maintenance", v)} saving={saving === "maintenance"} />
         </Panel>
@@ -295,6 +298,32 @@ function InfoPages() {
   );
 }
 
+/** Un seul reglage choisit le calcul des 21/27 mesures : la fusion bayesienne ou la methode « silhouette » seule. */
+function FusionRow({ value, onSave, saving }: { value: string; onSave: (v: string) => void; saving: boolean }) {
+  const [mode, setMode] = useState<string | null>(null);
+  const courant = mode ?? value;
+  return (
+    <form
+      className="adForm"
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSave(courant);
+      }}
+    >
+      <label className="adFilter">
+        <span>Calcul</span>
+        <select className="input" value={courant} onChange={(e) => setMode(e.target.value)}>
+          <option value="actif">Fusion bayésienne</option>
+          <option value="comparaison">Méthode seule, fusion à côté</option>
+          <option value="off">Méthode seule</option>
+        </select>
+      </label>
+      <p className="adHint">À côté : la fusion est calculée et gardée, rien n&apos;est montré. Sans MindSpore sur le serveur, la méthode répond seule.</p>
+      <Button variant="primary" className="adBtnSm" type="submit" disabled={saving}>Enregistrer</Button>
+    </form>
+  );
+}
+
 /** Chaine de mesure 21 (homme) / 27 (femme) : eteinte par defaut. En « comparaison », elle est calculee en plus de
  *  l'ancienne et les ecarts sont gardes ici, sans rien montrer aux clients ni aux tailleurs. */
 function MesuresV4Row({ value, onSave, saving }: { value: string; onSave: (v: string) => void; saving: boolean }) {
@@ -313,8 +342,8 @@ function MesuresV4Row({ value, onSave, saving }: { value: string; onSave: (v: st
         }}
       >
         <p className="adHint" role="note">
-          <strong>Active par défaut.</strong> Réglée sur un petit groupe de volontaires : des écarts de quelques centimètres sont
-          possibles selon la mesure. L&apos;ancien calcul reste enregistré dans tous les modes ; choisissez « Éteinte » pour y revenir.
+          <strong>Active par défaut.</strong> Édition Huawei : réglée sur des corps virtuels seulement. La marge est celle du calcul :
+          elle ne dit pas l&apos;écart avec un mètre ruban. L&apos;ancien calcul reste enregistré dans tous les modes ; choisissez « Éteinte » pour y revenir.
         </p>
         <label className="adFilter">
           <span>Mode</span>

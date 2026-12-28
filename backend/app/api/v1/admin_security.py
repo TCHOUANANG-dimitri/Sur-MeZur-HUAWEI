@@ -239,7 +239,7 @@ def revoke_other_sessions(request: Request, user: User = Depends(require_roles("
 SETTING_LABELS = {
     "mesures_v4": "Mesures 21 (homme) / 27 (femme)",
     "mesures_methode": "Calcul des 21/27 mesures : silhouette ou première chaîne",
-    "mesures_reseau": "Réseau de neurones MindSpore : éteint, comparaison (jamais montré) ou actif (25 % du résultat)",
+    "mesures_reseau": "Fusion bayésienne avec le réseau MindSpore : éteinte, comparaison (jamais montrée) ou active",
     "maintenance": "Mode maintenance",
     "features": "Génération de patrons",
     "cities": "Villes et quartiers",
