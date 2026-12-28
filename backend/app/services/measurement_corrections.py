@@ -1,12 +1,9 @@
 """
-Corrections statistiques appliquees aux mesures V3/V4 (Ridge + geometrie d'ellipse) produites par
-`app.services.vision.pipeline.run()`.
+Corrections statistiques de l'ancien calcul (V3/V4) produit par `app.services.vision.pipeline.run()`.
 
-Seules les corrections confirmees sur des personnes jamais vues par la calibration sont gardees. Celles de la carrure, du
-poignet et de l'entrejambe ont ete retirees : elles semblaient bonnes en validation interne, pas sur des personnes neuves.
-Ne pas les reintroduire sans nouvelle validation.
-
-Attention : ces corrections supposent MobileSAM actif. Sans silhouette, les mesures brutes changent.
+EDITION HUAWEI : aucune correction n'est fournie. Celles de l'application principale ont ete reglees sur de vraies personnes ;
+leurs coefficients ne sont pas dans cette copie. L'ancien calcul rend donc ses valeurs brutes. Il ne sert que de secours : les 21 ou
+27 mesures affichees viennent de la methode « silhouette » (services/mesures_silhouette).
 
 Usage :
     from app.services.measurement_corrections import corriger_mesures
@@ -63,50 +60,13 @@ class CorrectionBMI:
         return self.pente * _bmi(valeurs_features) + self.ordonnee
 
 
-# Coefficients figes en aout 2026, confirmes sur des personnes neuves (voir le docstring du module).
-CORRECTIONS_UNIVERSELLES: dict[str, CorrectionLineaire] = {
-    "neck": CorrectionLineaire(
-        features=("__calc__", "weight_kg"), coefs=(0.8258, 0.1142), ordonnee=0.260,
-        mode="direct", confiance="moyenne", origine="session",
-    ),
-    "thigh": CorrectionLineaire(
-        features=("weight_kg", "buttockdepth", "waistdepth"),
-        coefs=(-0.1302, -0.3547, 0.5176), ordonnee=6.686,
-        mode="correction", confiance="haute", origine="recherche interne, revalidee",
-    ),
-    "biceps": CorrectionLineaire(
-        features=("weight_kg", "chestbreadth", "buttockdepth"),
-        coefs=(0.2495, 0.2644, -0.8210), ordonnee=27.513,
-        mode="direct", confiance="haute", origine="recherche interne, revalidee",
-    ),
-    "ankle": CorrectionLineaire(
-        features=("weight_kg",), coefs=(0.1450,), ordonnee=14.889,
-        mode="direct", confiance="haute", origine="session, confirme independamment",
-    ),
-    "sleeve_length": CorrectionLineaire(
-        features=("stature_m",), coefs=(0.3773,), ordonnee=-7.303,
-        mode="direct", confiance="moyenne", origine="session",
-    ),
-}
-
-# Corrections dependant du sexe (hommes uniquement : non validees chez les
-# femmes, echantillon insuffisant).
-CORRECTIONS_HOMMES: dict[str, CorrectionLineaire | CorrectionBMI] = {
-    "chest": CorrectionLineaire(
-        features=("weight_kg",), coefs=(0.4055,), ordonnee=58.766,
-        mode="direct", confiance="moyenne", origine="session",
-    ),
-    "hips": CorrectionBMI(
-        pente=1.1518, ordonnee=67.785, confiance="moyenne", origine="session",
-    ),
-    "waist": CorrectionBMI(
-        pente=2.2005, ordonnee=31.068, confiance="moyenne", origine="session",
-    ),
-}
+# Vides dans cette edition (voir le docstring du module). Meme forme que dans l'application principale.
+CORRECTIONS_UNIVERSELLES: dict[str, CorrectionLineaire] = {}
+CORRECTIONS_HOMMES: dict[str, CorrectionLineaire | CorrectionBMI] = {}
 
 # Mesures sans correction fiable trouvee -- valeur brute renvoyee telle quelle.
 NON_CORRIGEES = {"back_length"}
-# Femmes : chest/hips/waist non corrigees (echantillon trop petit pour figer un coefficient).
+# Femmes : chest/hips/waist jamais corrigees.
 NON_CORRIGEES_FEMMES = {"chest", "hips", "waist"}
 
 

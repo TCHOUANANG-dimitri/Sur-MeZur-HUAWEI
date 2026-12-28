@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 # La table précédente était saisie à la main et n'avait jamais été confrontée
 # aux données. Plusieurs entrées s'en écartaient assez pour saturer une cible
 # sur TOUS les sujets — la pire, `shoulder` à 45,6 cm, comparait une carrure
-# (~34 cm) à une largeur bidéltoïdienne : le z-score tombait à -2,5, borné à
+# à une largeur bidéltoïdienne : le z-score tombait à -2,5, borné à
 # -1,0, et chaque avatar recevait les épaules les plus étroites possibles.
 #
 # Tout ce qui suit est désormais calculé sur les CSV ANSUR II (4082 hommes,
@@ -40,19 +40,18 @@ ANSUR_MALE = {
     "waistbreadth": 32.6, "waistdepth": 23.8,
     "hipbreadth": 34.6, "buttockdepth": 24.6,
     "biacromialbreadth": 41.6, "bideltoidbreadth": 51.0,
-    # CARRURE : aucune colonne ANSUR ne la donne. Notre chaîne la produit en
-    # multipliant la distance biacromiale du squelette par 0,90, alors que la
-    # variable du modèle la multiplie par 1,09 — d'où la conversion
-    # 41,6 x 0,90/1,09. Voir vision/features.JOINT_TO_SHOULDER_WIDTH.
-    "shoulder": 34.3,
+    # CARRURE : aucune colonne ANSUR ne la donne. Notre chaîne multiplie la distance entre les points d'épaule par 1,05
+    # (homme) ou 0,94 (femme), rapport lu sur des corps virtuels ; la variable du modèle la multiplie par 1,09. D'où la
+    # conversion 41,6 x 1,05/1,09. Voir vision/features.JOINT_TO_SHOULDER_WIDTH.
+    "shoulder": 40.1,
     "sleeve_length": 59.3,          # ANSUR sleeveoutseam
     # ENTREJAMBE : notre chaîne mesure hanche -> cheville sur l'image, soit la
     # hauteur d'entrejambe ANSUR moins la hauteur de cheville (~7 cm).
     "inseam": 77.6,
     # LONGUEUR DE DOS : milieu des épaules -> milieu des hanches, sans
     # équivalent ANSUR (waistbacklength part de la cervicale et s'arrête à la
-    # taille). Valeur provisoire, à revoir.
-    "back_length": 56.5,
+    # taille). SOURCE : corps virtuels 3D Anny ramenés à cette taille et à ce poids moyens (992 hommes, 993 femmes).
+    "back_length": 48.0,
     "sittingheight": 91.8, "crotchheight": 84.6,
 }
 
@@ -65,10 +64,10 @@ ANSUR_FEMALE = {
     "waistbreadth": 30.0, "waistdepth": 21.3,
     "hipbreadth": 35.4, "buttockdepth": 23.3,
     "biacromialbreadth": 36.5, "bideltoidbreadth": 45.0,
-    "shoulder": 30.1,               # 36,5 x 0,90/1,09, voir ci-dessus
+    "shoulder": 31.5,               # 36,5 x 0,94/1,09, voir ci-dessus
     "sleeve_length": 54.4,
     "inseam": 71.7,
-    "back_length": 45.4,            # valeur provisoire
+    "back_length": 45.2,            # corps virtuels, voir ci-dessus
     "sittingheight": 85.7, "crotchheight": 78.2,
 }
 
@@ -80,7 +79,8 @@ ANSUR_STD_MALE = {
     "waistbreadth": 3.5, "waistdepth": 3.5,
     "hipbreadth": 2.4, "buttockdepth": 2.6,
     "biacromialbreadth": 1.9, "bideltoidbreadth": 3.3,
-    "shoulder": 1.6, "sleeve_length": 3.1,
+    "shoulder": 1.8, "sleeve_length": 3.1,
+    # dos : 1,4 cm de variété entre corps virtuels, plus 2 cm de bruit de lecture par repère
     "inseam": 4.6, "back_length": 3.0,
     "sittingheight": 3.6, "crotchheight": 4.6,
 }
@@ -93,8 +93,8 @@ ANSUR_STD_FEMALE = {
     "waistbreadth": 3.3, "waistdepth": 3.1,
     "hipbreadth": 2.7, "buttockdepth": 2.4,
     "biacromialbreadth": 1.8, "bideltoidbreadth": 2.9,
-    "shoulder": 1.5, "sleeve_length": 2.9,
-    "inseam": 4.5, "back_length": 2.5,
+    "shoulder": 1.6, "sleeve_length": 2.9,
+    "inseam": 4.5, "back_length": 3.0,
     "sittingheight": 3.3, "crotchheight": 4.5,
 }
 

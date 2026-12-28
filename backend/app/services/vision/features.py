@@ -65,8 +65,9 @@ JOINT_TO_BODY = {
 # partaient du même facteur, ce qui affichait au tailleur une mesure
 # d'anthropométrie ~7 cm trop large pour son usage.
 #
-# Calibré sur un petit groupe : à revoir si d'autres tailleurs prennent la carrure autrement.
-JOINT_TO_SHOULDER_WIDTH = 0.90
+# SOURCE : corps virtuels 3D Anny (992 hommes, 993 femmes, ml/donnees_mannequins), points lus de la même façon sur leurs images de
+# synthèse. Médiane de « carrure devant / distance entre les points d'épaule » : 1,047 et 0,938. Aucun chiffre de personne.
+JOINT_TO_SHOULDER_WIDTH = {"male": 1.05, "female": 0.94}
 
 # `sittingheight` ANSUR = fesses -> sommet du crâne. La longueur de tronc
 # épaules->hanches en représente ~59 % (0,55 sur-estimait de 7 %).
@@ -100,14 +101,11 @@ CLOTHED_TO_BODY = (
 _MIN_BREADTH_CM = 5.0
 _MIN_DEPTH_CM = 3.0
 
-# --- Longueur de dos : correction par sexe -----------------------------------
-# La longueur de dos est lue comme la corde milieu des épaules -> milieu des
-# hanches. Le rapport entre cette corde et la mesure du tailleur n'est pas le
-# même selon le sexe : chez l'homme l'écart n'est pas significatif, chez la femme il l'est nettement.
-#
-# Un facteur plutôt qu'un décalage : il suit la taille de la personne. Calibré sur un petit groupe : à
-# revoir dès que l'échantillon grandit.
-BACK_LENGTH_BY_SEX = {"male": 1.0, "female": 0.919}
+# --- Longueur de dos : facteur par sexe --------------------------------------
+# La longueur de dos est lue comme la corde milieu des épaules -> milieu des hanches.
+# SOURCE : définition même de la mesure sur les corps virtuels, donc facteur 1. Cette édition ne corrige pas l'écart avec un
+# mètre ruban : une telle correction devrait être apprise sur de vraies personnes.
+BACK_LENGTH_BY_SEX = {"male": 1.0, "female": 1.0}
 
 
 def build_model_features(
@@ -267,7 +265,7 @@ def build_geometric_measurements(
     Elles complètent les 8 tours prédits pour atteindre les 12 mesures livrées
     au client.
 
-    `gender` ne sert qu'à la longueur de dos — voir `BACK_LENGTH_BY_SEX`.
+    `gender` sert à la carrure et à la longueur de dos — voir `JOINT_TO_SHOULDER_WIDTH` et `BACK_LENGTH_BY_SEX`.
     """
 
     def cm(px: float) -> float:
@@ -296,16 +294,14 @@ def build_geometric_measurements(
         #     adulte de 1,80 m, et la chaîne la produit correctement (vérifié
         #     contre la distribution ANSUR : 42,1 ± 1,7 cm sur 175-185 cm).
         #   - le TAILLEUR reporte une CARRURE, mesurée entre les deux
-        #     emmanchures : ~33 cm chez les mêmes sujets. Lui afficher 40 cm
-        #     lui donnait une valeur inutilisable sur son patron.
+        #     emmanchures, qui n'est pas la même distance.
         #
         # Les points d'épaule de MediaPipe tombent à l'articulation, donc à
         # l'emmanchure : la distance brute correspond à la carrure, au léger
         # débord latéral des points près.
-        "shoulder": round(cm(pose.distance(LEFT_SHOULDER, RIGHT_SHOULDER)) * JOINT_TO_SHOULDER_WIDTH, 1),
+        "shoulder": round(cm(pose.distance(LEFT_SHOULDER, RIGHT_SHOULDER)) * JOINT_TO_SHOULDER_WIDTH.get((gender or "").lower(), 1.0), 1),
         "sleeve_length": round(sleeve_cm, 1),
         "inseam": cm(inseam_px),
-        # Correction par sexe : neutre chez l'homme, franche chez la femme.
         # Voir BACK_LENGTH_BY_SEX.
         "back_length": round(
             cm(back_px) * BACK_LENGTH_BY_SEX.get((gender or "").lower(), 1.0), 1

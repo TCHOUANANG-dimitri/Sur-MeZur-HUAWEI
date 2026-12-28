@@ -17,7 +17,7 @@ from . import lecture as L
 
 ICI = Path(__file__).resolve().parent
 TENUES = ("fitted", "usual", "loose")
-# Tolerance au tissu selon la tenue declaree. `usual` est le seul reglage juge sur de vraies personnes.
+# Tolerance au tissu selon la tenue declaree.
 # `fitted` et `loose` : essayes seulement sur des mannequins habilles par calcul, NON VALIDES sur des personnes.
 REGLAGES_TENUE = {
     "fitted": dict(m=(2.0, 2.0, 3.5), tau=1.0, neff=3.0, dedans=0.8),

@@ -46,7 +46,7 @@ def construire_plan(res: dict, lectures: dict, sexe: str, taille_cm: float, plan
                     poids_kg: float | None = None) -> dict:
     """Plan d'affichage : emplacements lus sur les memes photos (emplacements.py), avec les valeurs de la methode ; a defaut
     ceux de la chaine 21/27, puis un plan reduit au contour. Le plan de la chaine passe en second : de profil, elle efface
-    les bras et ses traits de longueur rentrent dans le corps (23 sur 45 a la collecte, contre 0 sur 105)."""
+    les bras et ses traits de longueur rentrent dans le corps."""
     from app.services.collecte_protocol import mesures_du_sexe
     from app.services.mesures_v4.definitions import PAR_CLE
     from app.services.mesures_v4.plan_affichage import GROUPE_DE, GROUPES

@@ -56,8 +56,8 @@ def juger_pose(pose, vue: str) -> list[dict]:
     """Défauts francs (bloquants) lus sur les points : TOUTES les raisons."""
     bloque = lambda code: diag.probleme(code, vue, True)  # noqa: E731
     if pose is None:
-        # De face comme de profil : sans le profil, le calcul se rabat sur la face seule et la poitrine s'est trompee de
-        # 20 cm (1 personne sur 34 a la collecte, essai complet du 24/12). On redemande la photo.
+        # De face comme de profil : sans le profil, le calcul se rabat sur la face seule et la poitrine peut se
+        # tromper beaucoup. On redemande la photo.
         return [bloque("personne_absente")]
     out = []
     L = pose.landmarks

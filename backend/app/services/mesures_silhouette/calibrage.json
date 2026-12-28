@@ -1,15 +1,17 @@
 {
+ "origine": "corps virtuels 3D Anny seulement (scripts/calibrer_fusion.py) ; aucun chiffre ne vient d'une personne",
  "F": {
   "2": {
+   "corps_virtuels": 124,
    "cp": [
-    1.443,
-    -2.255,
-    -3.15,
-    0.024,
-    0.862,
-    -0.165,
-    2.593,
-    2.777,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -24,1895 +26,131 @@
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -2.88,
-      "corpulence": -2.92,
-      "directe": -1.6
-     },
-     "marges": {
-      "silhouette": 1.1,
-      "corpulence": 0.9,
-      "directe": 1.9
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 0.82,
-      "corpulence": 0.81,
-      "directe": 1.75
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "largeur_epaules": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 2.07,
-      "corpulence": 2.0,
-      "directe": 1.65
-     },
-     "marges": {
-      "silhouette": 3.7,
-      "corpulence": 2.4,
-      "directe": 3.4
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.42,
-      "corpulence": 2.02,
-      "directe": 3.05
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "longueur_epaule": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -26.11,
-      "corpulence": -25.99,
-      "directe": -0.05
-     },
-     "marges": {
-      "silhouette": 2.5,
-      "corpulence": 2.5,
-      "directe": 1.2
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 1.97,
-      "corpulence": 2.01,
-      "directe": 1.25
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "carrure_devant": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -2.47,
-      "corpulence": -2.52,
-      "directe": -0.15
-     },
-     "marges": {
-      "silhouette": 3.7,
-      "corpulence": 3.2,
-      "directe": 6.2
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.69,
-      "corpulence": 3.51,
-      "directe": 4.9
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "carrure_dos": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.91,
-      "corpulence": 2.32
-     },
-     "marges": {
-      "silhouette": 7.4,
-      "corpulence": 7.0
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true
-     },
-     "erreurs": {
-      "silhouette": 5.36,
-      "corpulence": 5.09
-     },
-     "n": {
-      "silhouette": 14,
-      "corpulence": 14
-     }
-    },
-    "longueur_manche": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 4.48,
-      "corpulence": 4.58,
-      "directe": 0.85
-     },
-     "marges": {
-      "silhouette": 3.0,
-      "corpulence": 3.2,
-      "directe": 1.6
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.01,
-      "corpulence": 2.15,
-      "directe": 1.1
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_biceps": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -0.21,
-      "corpulence": -0.07,
-      "directe": -8.95
-     },
-     "marges": {
-      "silhouette": 2.8,
-      "corpulence": 1.8,
-      "directe": 2.1
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.12,
-      "corpulence": 1.56,
-      "directe": 2.47
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_poignet": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.05,
-      "corpulence": 0.89,
-      "directe": 0.8
-     },
-     "marges": {
-      "silhouette": 1.2,
-      "corpulence": 1.2,
-      "directe": 1.0
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 0.84,
-      "corpulence": 0.77,
-      "directe": 0.73
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -6.21,
-      "corpulence": -5.3,
-      "directe": -2.75
-     },
-     "marges": {
-      "silhouette": 2.5,
-      "corpulence": 2.7,
-      "directe": 5.7
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 1.96,
-      "corpulence": 2.14,
-      "directe": 3.93
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_dessus_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -2.58,
-      "corpulence": -0.98,
-      "directe": 11.85
-     },
-     "marges": {
-      "silhouette": 5.0,
-      "corpulence": 4.8,
-      "directe": 10.5
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 2.96,
-      "corpulence": 3.19,
-      "directe": 7.75
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_dessous_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -4.1,
-      "corpulence": -3.35,
-      "directe": 2.5
-     },
-     "marges": {
-      "silhouette": 4.5,
-      "corpulence": 5.5,
-      "directe": 11.1
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.53,
-      "corpulence": 4.65,
-      "directe": 10.25
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "ecart_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 0.6,
-      "corpulence": 0.71
-     },
-     "marges": {
-      "silhouette": 1.5,
-      "corpulence": 2.1
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 1.0,
-      "corpulence": 1.25
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
-     }
-    },
-    "hauteur_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -1.33,
-      "corpulence": -0.7
-     },
-     "marges": {
-      "silhouette": 6.5,
-      "corpulence": 7.8
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true
-     },
-     "erreurs": {
-      "silhouette": 6.51,
-      "corpulence": 7.6
-     },
-     "n": {
-      "silhouette": 10,
-      "corpulence": 10
-     }
-    },
-    "hauteur_dessus_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 0.4,
-      "corpulence": 0.45
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
       "silhouette": 2.0,
-      "corpulence": 2.9
+      "corpulence": 2.0
      },
      "au_metre": {
       "silhouette": false,
       "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 1.99,
-      "corpulence": 2.23
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12
-     }
-    },
-    "hauteur_dessous_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 2.76,
-      "corpulence": 2.57
-     },
-     "marges": {
-      "silhouette": 1.7,
-      "corpulence": 1.3
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 1.64,
-      "corpulence": 1.73
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15
-     }
-    },
-    "tour_taille": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 0.6,
-      "corpulence": 0.36,
-      "directe": -14.05
-     },
-     "marges": {
-      "silhouette": 3.6,
-      "corpulence": 4.3,
-      "directe": 5.7
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.01,
-      "corpulence": 3.57,
-      "directe": 5.05
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "longueur_devant": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -0.79,
-      "corpulence": -0.41
-     },
-     "marges": {
-      "silhouette": 2.1,
-      "corpulence": 2.7
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 1.84,
-      "corpulence": 1.87
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12
-     }
-    },
-    "longueur_dos": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 4.72,
-      "corpulence": 4.19,
-      "directe": -0.65
-     },
-     "marges": {
-      "silhouette": 4.8,
-      "corpulence": 5.3,
-      "directe": 4.8
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.83,
-      "corpulence": 4.45,
-      "directe": 3.98
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15,
-      "directe": 6
-     }
-    },
-    "tour_bassin": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -0.32,
-      "corpulence": -0.52,
-      "directe": -7.0
-     },
-     "marges": {
-      "silhouette": 3.7,
-      "corpulence": 3.5,
-      "directe": 14.2
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.64,
-      "corpulence": 3.51,
-      "directe": 10.0
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "hauteur_bassin": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 3.12,
-      "corpulence": 3.83
-     },
-     "marges": {
-      "silhouette": 4.4,
-      "corpulence": 4.2
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": true
-     },
-     "erreurs": {
-      "silhouette": 3.3,
-      "corpulence": 3.77
-     },
-     "n": {
-      "silhouette": 6,
-      "corpulence": 6
-     }
-    },
-    "hauteur_fessier": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -0.53,
-      "corpulence": -1.1
-     },
-     "marges": {
-      "silhouette": 3.9,
-      "corpulence": 4.3
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 3.74,
-      "corpulence": 3.47
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
-     }
-    },
-    "hauteur_braguette": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -13.84,
-      "corpulence": -13.7
-     },
-     "marges": {
-      "silhouette": 3.5,
-      "corpulence": 3.5
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 2.57,
-      "corpulence": 2.61
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
-     }
-    },
-    "longueur_jupe": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -3.34,
-      "corpulence": -3.33,
-      "directe": -2.4
-     },
-     "marges": {
-      "silhouette": 3.9,
-      "corpulence": 4.1,
-      "directe": 3.9
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 3.52,
-      "corpulence": 3.68,
-      "directe": 2.72
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "longueur_pantalon": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -2.75,
-      "corpulence": -3.67,
-      "directe": 6.05
-     },
-     "marges": {
-      "silhouette": 3.6,
-      "corpulence": 4.1,
-      "directe": 6.0
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.34,
-      "corpulence": 2.72,
-      "directe": 6.5
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_cuisse": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -0.53,
-      "corpulence": -0.88
-     },
-     "marges": {
-      "silhouette": 3.6,
-      "corpulence": 3.8
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true
-     },
-     "erreurs": {
-      "silhouette": 3.53,
-      "corpulence": 3.55
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15
-     }
-    },
-    "hauteur_cuisse": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -0.37,
-      "corpulence": -0.37,
-      "directe": -2.15
-     },
-     "marges": {
-      "silhouette": 3.7,
-      "corpulence": 3.7,
-      "directe": 5.5
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.29,
-      "corpulence": 3.3,
-      "directe": 4.27
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_cheville": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 2.64,
-      "corpulence": 2.65,
-      "directe": 3.5
-     },
-     "marges": {
-      "silhouette": 1.7,
-      "corpulence": 1.4,
-      "directe": 2.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
      },
      "erreurs": {
       "silhouette": 1.48,
-      "corpulence": 1.5,
-      "directe": 1.9
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    }
-   }
-  },
-  "3": {
-   "cp": [
-    1.443,
-    -2.255,
-    -3.15,
-    0.024,
-    0.862,
-    -0.165,
-    2.593,
-    2.777,
-    -2.648,
-    -3.448,
-    -2.454,
-    0.473,
-    -0.299,
-    -2.08,
-    1.441,
-    -0.521
-   ],
-   "mesures": {
-    "tour_cou": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -3.25,
-      "corpulence": -2.92,
-      "directe": -1.6
-     },
-     "marges": {
-      "silhouette": 1.4,
-      "corpulence": 0.9,
-      "directe": 1.9
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 1.06,
-      "corpulence": 0.81,
-      "directe": 1.75
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
+      "corpulence": 1.46
      }
     },
     "largeur_epaules": {
-     "calcul": "corpulence",
+     "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": 1.67,
-      "corpulence": 2.0,
-      "directe": 0.2
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 2.7,
-      "corpulence": 2.4,
-      "directe": 2.3
+      "silhouette": 2.2,
+      "corpulence": 2.4
      },
      "au_metre": {
       "silhouette": false,
-      "corpulence": false,
-      "directe": false
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 2.35,
-      "corpulence": 2.02,
-      "directe": 2.17
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
+      "silhouette": 1.72,
+      "corpulence": 1.76
      }
     },
     "longueur_epaule": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -26.35,
-      "corpulence": -25.99,
-      "directe": -0.05
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 2.8,
-      "corpulence": 2.5,
-      "directe": 1.2
+      "silhouette": 2.2,
+      "corpulence": 2.4
      },
      "au_metre": {
       "silhouette": false,
-      "corpulence": false,
-      "directe": false
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 1.97,
-      "corpulence": 2.01,
-      "directe": 1.25
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
+      "silhouette": 1.72,
+      "corpulence": 1.76
      }
     },
     "carrure_devant": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -2.22,
-      "corpulence": -2.52,
-      "directe": -0.15
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 3.8,
-      "corpulence": 3.2,
-      "directe": 6.2
+      "silhouette": 1.8,
+      "corpulence": 1.9
      },
      "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
+      "silhouette": false,
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 3.7,
-      "corpulence": 3.51,
-      "directe": 4.9
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
+      "silhouette": 1.38,
+      "corpulence": 1.38
      }
     },
     "carrure_dos": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": 2.06,
-      "corpulence": 2.32
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 6.6,
-      "corpulence": 7.0
+      "silhouette": 1.7,
+      "corpulence": 1.7
      },
      "au_metre": {
-      "silhouette": true,
-      "corpulence": true
+      "silhouette": false,
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 4.74,
-      "corpulence": 5.09
-     },
-     "n": {
-      "silhouette": 14,
-      "corpulence": 14
+      "silhouette": 1.3,
+      "corpulence": 1.26
      }
     },
     "longueur_manche": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": 4.48,
-      "corpulence": 4.58,
-      "directe": 0.85
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 3.0,
-      "corpulence": 3.2,
-      "directe": 1.6
+      "silhouette": 0.3,
+      "corpulence": 0.3
      },
      "au_metre": {
       "silhouette": false,
-      "corpulence": false,
-      "directe": false
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 1.97,
-      "corpulence": 2.15,
-      "directe": 1.1
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
+      "silhouette": 0.26,
+      "corpulence": 0.27
      }
     },
     "tour_biceps": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -1.12,
-      "corpulence": -0.07,
-      "directe": -8.95
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 2.9,
-      "corpulence": 1.8,
-      "directe": 2.1
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 1.94,
-      "corpulence": 1.56,
-      "directe": 2.47
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_poignet": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.31,
-      "corpulence": 0.89,
-      "directe": 0.8
-     },
-     "marges": {
-      "silhouette": 1.2,
-      "corpulence": 1.2,
-      "directe": 1.0
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 0.87,
-      "corpulence": 0.77,
-      "directe": 0.73
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -5.36,
-      "corpulence": -5.3,
-      "directe": -2.75
-     },
-     "marges": {
-      "silhouette": 3.1,
-      "corpulence": 2.7,
-      "directe": 5.7
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 2.25,
-      "corpulence": 2.14,
-      "directe": 3.93
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_dessus_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -3.28,
-      "corpulence": -0.98,
-      "directe": 11.85
-     },
-     "marges": {
-      "silhouette": 4.7,
-      "corpulence": 4.8,
-      "directe": 10.5
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.25,
-      "corpulence": 3.19,
-      "directe": 7.75
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_dessous_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -4.26,
-      "corpulence": -3.35,
-      "directe": 2.5
-     },
-     "marges": {
-      "silhouette": 4.6,
-      "corpulence": 5.5,
-      "directe": 11.1
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.56,
-      "corpulence": 4.65,
-      "directe": 10.25
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "ecart_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.32,
-      "corpulence": 0.71
-     },
-     "marges": {
-      "silhouette": 1.5,
-      "corpulence": 2.1
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 1.12,
-      "corpulence": 1.25
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
-     }
-    },
-    "hauteur_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -1.04,
-      "corpulence": -0.7
-     },
-     "marges": {
-      "silhouette": 5.9,
-      "corpulence": 7.8
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true
-     },
-     "erreurs": {
-      "silhouette": 6.08,
-      "corpulence": 7.6
-     },
-     "n": {
-      "silhouette": 10,
-      "corpulence": 10
-     }
-    },
-    "hauteur_dessus_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 0.78,
-      "corpulence": 0.45
-     },
-     "marges": {
-      "silhouette": 1.9,
-      "corpulence": 2.9
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 1.81,
-      "corpulence": 2.23
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12
-     }
-    },
-    "hauteur_dessous_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 3.42,
-      "corpulence": 2.57
-     },
-     "marges": {
-      "silhouette": 1.4,
-      "corpulence": 1.3
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 1.47,
-      "corpulence": 1.73
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15
-     }
-    },
-    "tour_taille": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 3.05,
-      "corpulence": 0.36,
-      "directe": -14.05
-     },
-     "marges": {
-      "silhouette": 3.2,
-      "corpulence": 4.3,
-      "directe": 5.7
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 2.84,
-      "corpulence": 3.57,
-      "directe": 5.05
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "longueur_devant": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -0.17,
-      "corpulence": -0.41
-     },
-     "marges": {
-      "silhouette": 2.9,
-      "corpulence": 2.7
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 2.25,
-      "corpulence": 1.87
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12
-     }
-    },
-    "longueur_dos": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 6.41,
-      "corpulence": 4.19,
-      "directe": -0.65
-     },
-     "marges": {
-      "silhouette": 4.3,
-      "corpulence": 5.3,
-      "directe": 4.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.43,
-      "corpulence": 4.45,
-      "directe": 3.98
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15,
-      "directe": 6
-     }
-    },
-    "tour_bassin": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.66,
-      "corpulence": -0.52,
-      "directe": -7.0
-     },
-     "marges": {
-      "silhouette": 2.8,
-      "corpulence": 3.5,
-      "directe": 14.2
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.35,
-      "corpulence": 3.51,
-      "directe": 10.0
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "hauteur_bassin": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 3.35,
-      "corpulence": 3.83
-     },
-     "marges": {
-      "silhouette": 4.1,
-      "corpulence": 4.2
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": true
-     },
-     "erreurs": {
-      "silhouette": 2.83,
-      "corpulence": 3.77
-     },
-     "n": {
-      "silhouette": 6,
-      "corpulence": 6
-     }
-    },
-    "hauteur_fessier": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.66,
-      "corpulence": -1.1
-     },
-     "marges": {
-      "silhouette": 5.7,
-      "corpulence": 4.3
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 4.65,
-      "corpulence": 3.47
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
-     }
-    },
-    "hauteur_braguette": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -12.26,
-      "corpulence": -13.7
-     },
-     "marges": {
-      "silhouette": 4.5,
-      "corpulence": 3.5
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 3.21,
-      "corpulence": 2.61
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
-     }
-    },
-    "longueur_jupe": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -3.59,
-      "corpulence": -3.33,
-      "directe": -2.4
-     },
-     "marges": {
-      "silhouette": 3.5,
-      "corpulence": 4.1,
-      "directe": 3.9
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": true,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 3.39,
-      "corpulence": 3.68,
-      "directe": 2.72
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "longueur_pantalon": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -1.85,
-      "corpulence": -3.67,
-      "directe": 6.05
-     },
-     "marges": {
-      "silhouette": 2.6,
-      "corpulence": 4.1,
-      "directe": 6.0
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 2.56,
-      "corpulence": 2.72,
-      "directe": 6.5
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_cuisse": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -1.61,
-      "corpulence": -0.88
-     },
-     "marges": {
-      "silhouette": 4.5,
-      "corpulence": 3.8
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true
-     },
-     "erreurs": {
-      "silhouette": 4.32,
-      "corpulence": 3.55
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15
-     }
-    },
-    "hauteur_cuisse": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -0.32,
-      "corpulence": -0.37,
-      "directe": -2.15
-     },
-     "marges": {
-      "silhouette": 3.5,
-      "corpulence": 3.7,
-      "directe": 5.5
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.21,
-      "corpulence": 3.3,
-      "directe": 4.27
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    },
-    "tour_cheville": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 3.18,
-      "corpulence": 2.65,
-      "directe": 3.5
-     },
-     "marges": {
-      "silhouette": 1.7,
-      "corpulence": 1.4,
-      "directe": 2.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 1.56,
-      "corpulence": 1.5,
-      "directe": 1.9
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 6
-     }
-    }
-   }
-  }
- },
- "H": {
-  "2": {
-   "cp": [
-    -0.966,
-    -8.2,
-    -8.301,
-    -1.077,
-    0.898,
-    0.867,
-    2.043,
-    3.038,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
-   ],
-   "mesures": {
-    "tour_cou": {
-     "calcul": "directe",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -1.56,
-      "corpulence": -1.98,
-      "directe": -2.8
-     },
-     "marges": {
-      "silhouette": 1.7,
-      "corpulence": 1.2,
-      "directe": 1.6
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 1.45,
-      "corpulence": 1.21,
-      "directe": 1.19
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "largeur_epaules": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 3.58,
-      "corpulence": 3.14,
-      "directe": 4.05
-     },
-     "marges": {
-      "silhouette": 2.9,
-      "corpulence": 2.5,
-      "directe": 3.3
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.11,
-      "corpulence": 2.27,
-      "directe": 2.96
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "longueur_epaule": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -28.07,
-      "corpulence": -28.01,
-      "directe": 0.9
-     },
-     "marges": {
-      "silhouette": 1.6,
-      "corpulence": 1.5,
-      "directe": 1.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 1.27,
-      "corpulence": 1.06,
-      "directe": 1.69
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15,
-      "directe": 7
-     }
-    },
-    "carrure_devant": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -6.92,
-      "corpulence": -6.12,
-      "directe": -2.9
-     },
-     "marges": {
-      "silhouette": 3.6,
-      "corpulence": 4.4,
-      "directe": 2.9
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.63,
-      "corpulence": 2.87,
-      "directe": 2.76
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "longueur_manche": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.96,
-      "corpulence": 2.13,
-      "directe": 1.25
-     },
-     "marges": {
-      "silhouette": 2.0,
-      "corpulence": 1.9,
-      "directe": 2.1
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.3,
-      "corpulence": 2.31,
-      "directe": 2.84
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "tour_biceps": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.01,
-      "corpulence": 0.9,
-      "directe": -8.1
-     },
-     "marges": {
-      "silhouette": 3.3,
-      "corpulence": 3.6,
-      "directe": 1.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.68,
-      "corpulence": 2.8,
-      "directe": 1.49
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15,
-      "directe": 7
-     }
-    },
-    "tour_poignet": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 2.89,
-      "corpulence": 2.68,
-      "directe": 0.6
-     },
-     "marges": {
-      "silhouette": 1.1,
-      "corpulence": 0.9,
-      "directe": 2.0
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 0.84,
-      "corpulence": 0.86,
-      "directe": 1.19
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "tour_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -10.71,
-      "corpulence": -10.05,
-      "directe": 0.55
-     },
-     "marges": {
-      "silhouette": 5.9,
-      "corpulence": 5.7,
-      "directe": 6.9
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.74,
-      "corpulence": 3.76,
-      "directe": 5.03
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "hauteur_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 1.25,
-      "corpulence": 1.09
-     },
-     "marges": {
-      "silhouette": 3.1,
-      "corpulence": 3.2
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 2.63,
-      "corpulence": 2.61
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12
-     }
-    },
-    "tour_taille": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -3.57,
-      "corpulence": -3.65,
-      "directe": -2.1
-     },
-     "marges": {
-      "silhouette": 2.4,
-      "corpulence": 3.3,
-      "directe": 4.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 2.31,
-      "corpulence": 2.69,
-      "directe": 5.2
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "longueur_devant": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -4.28,
-      "corpulence": -3.75,
-      "directe": -2.1
-     },
-     "marges": {
-      "silhouette": 2.9,
-      "corpulence": 3.2,
-      "directe": 6.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 2.4,
-      "corpulence": 2.69,
-      "directe": 6.67
-     },
-     "n": {
-      "silhouette": 13,
-      "corpulence": 13,
-      "directe": 6
-     }
-    },
-    "longueur_dos": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 7.1,
-      "corpulence": 7.15,
-      "directe": -5.7
-     },
-     "marges": {
-      "silhouette": 4.0,
-      "corpulence": 3.7,
-      "directe": 5.0
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": false,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.55,
-      "corpulence": 3.13,
-      "directe": 4.58
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12,
-      "directe": 6
-     }
-    },
-    "tour_bassin": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -4.04,
-      "corpulence": -4.24,
-      "directe": -1.75
-     },
-     "marges": {
-      "silhouette": 6.9,
-      "corpulence": 7.0,
-      "directe": 9.0
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 4.46,
-      "corpulence": 4.46,
-      "directe": 7.0
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "hauteur_bassin": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 7.41,
-      "corpulence": 6.77
-     },
-     "marges": {
-      "silhouette": 2.3,
+      "silhouette": 2.2,
       "corpulence": 2.2
      },
      "au_metre": {
@@ -1920,24 +158,1591 @@
       "corpulence": false
      },
      "erreurs": {
-      "silhouette": 2.77,
-      "corpulence": 2.58
+      "silhouette": 1.76,
+      "corpulence": 1.74
+     }
+    },
+    "tour_poignet": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
-     "n": {
-      "silhouette": 6,
-      "corpulence": 6
+     "marges": {
+      "silhouette": 1.1,
+      "corpulence": 1.1
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.84,
+      "corpulence": 0.83
+     }
+    },
+    "tour_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 6.8,
+      "corpulence": 7.4
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 5.03,
+      "corpulence": 5.59
+     }
+    },
+    "tour_dessus_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 5.5,
+      "corpulence": 5.4
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 4.1,
+      "corpulence": 4.23
+     }
+    },
+    "tour_dessous_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 5.2,
+      "corpulence": 4.5
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 4.1,
+      "corpulence": 3.87
+     }
+    },
+    "ecart_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.2,
+      "corpulence": 2.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.69,
+      "corpulence": 1.67
+     }
+    },
+    "hauteur_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.2,
+      "corpulence": 2.2
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.74,
+      "corpulence": 1.82
+     }
+    },
+    "hauteur_dessus_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.2,
+      "corpulence": 3.2
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.58,
+      "corpulence": 2.65
+     }
+    },
+    "hauteur_dessous_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.1,
+      "corpulence": 2.0
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.85,
+      "corpulence": 1.85
+     }
+    },
+    "tour_taille": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 4.1,
+      "corpulence": 3.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 3.17,
+      "corpulence": 3.09
+     }
+    },
+    "longueur_devant": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.7,
+      "corpulence": 2.4
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.19,
+      "corpulence": 2.03
+     }
+    },
+    "longueur_dos": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.0,
+      "corpulence": 2.7
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.43,
+      "corpulence": 2.37
+     }
+    },
+    "tour_bassin": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 4.9,
+      "corpulence": 4.8
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 3.73,
+      "corpulence": 3.89
+     }
+    },
+    "hauteur_bassin": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.8,
+      "corpulence": 2.9
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.11,
+      "corpulence": 2.17
+     }
+    },
+    "hauteur_fessier": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.4,
+      "corpulence": 3.6
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.58,
+      "corpulence": 2.72
      }
     },
     "hauteur_braguette": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -7.6,
-      "corpulence": -7.89
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 5.8,
-      "corpulence": 6.0
+      "silhouette": 3.4,
+      "corpulence": 3.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.67,
+      "corpulence": 2.63
+     }
+    },
+    "longueur_jupe": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.3,
+      "corpulence": 1.2
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.04,
+      "corpulence": 0.96
+     }
+    },
+    "longueur_pantalon": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.8,
+      "corpulence": 1.8
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.36,
+      "corpulence": 1.38
+     }
+    },
+    "tour_cuisse": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.6,
+      "corpulence": 3.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.62,
+      "corpulence": 2.54
+     }
+    },
+    "hauteur_cuisse": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.5,
+      "corpulence": 0.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.4,
+      "corpulence": 0.37
+     }
+    },
+    "tour_cheville": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.2,
+      "corpulence": 1.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.9,
+      "corpulence": 0.93
+     }
+    }
+   }
+  },
+  "3": {
+   "corps_virtuels": 124,
+   "cp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesures": {
+    "tour_cou": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.0,
+      "corpulence": 2.0
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.48,
+      "corpulence": 1.46
+     }
+    },
+    "largeur_epaules": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.2,
+      "corpulence": 2.4
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.7,
+      "corpulence": 1.76
+     }
+    },
+    "longueur_epaule": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.2,
+      "corpulence": 2.4
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.7,
+      "corpulence": 1.76
+     }
+    },
+    "carrure_devant": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.8,
+      "corpulence": 1.9
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.37,
+      "corpulence": 1.38
+     }
+    },
+    "carrure_dos": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.7,
+      "corpulence": 1.7
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.31,
+      "corpulence": 1.26
+     }
+    },
+    "longueur_manche": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.3,
+      "corpulence": 0.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.27,
+      "corpulence": 0.27
+     }
+    },
+    "tour_biceps": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.2,
+      "corpulence": 2.2
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.76,
+      "corpulence": 1.74
+     }
+    },
+    "tour_poignet": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.1,
+      "corpulence": 1.1
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.8,
+      "corpulence": 0.83
+     }
+    },
+    "tour_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 6.8,
+      "corpulence": 7.4
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 4.98,
+      "corpulence": 5.59
+     }
+    },
+    "tour_dessus_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 5.3,
+      "corpulence": 5.4
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 4.0,
+      "corpulence": 4.23
+     }
+    },
+    "tour_dessous_poitrine": {
+     "calcul": "corpulence",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 5.3,
+      "corpulence": 4.5
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 4.24,
+      "corpulence": 3.87
+     }
+    },
+    "ecart_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.3,
+      "corpulence": 2.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.71,
+      "corpulence": 1.67
+     }
+    },
+    "hauteur_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.2,
+      "corpulence": 2.2
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.74,
+      "corpulence": 1.82
+     }
+    },
+    "hauteur_dessus_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.2,
+      "corpulence": 3.2
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.59,
+      "corpulence": 2.65
+     }
+    },
+    "hauteur_dessous_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.1,
+      "corpulence": 2.0
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.86,
+      "corpulence": 1.85
+     }
+    },
+    "tour_taille": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 4.0,
+      "corpulence": 3.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 3.19,
+      "corpulence": 3.09
+     }
+    },
+    "longueur_devant": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.8,
+      "corpulence": 2.4
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.26,
+      "corpulence": 2.03
+     }
+    },
+    "longueur_dos": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.1,
+      "corpulence": 2.7
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.44,
+      "corpulence": 2.37
+     }
+    },
+    "tour_bassin": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 5.0,
+      "corpulence": 4.8
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 3.78,
+      "corpulence": 3.89
+     }
+    },
+    "hauteur_bassin": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.8,
+      "corpulence": 2.9
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.11,
+      "corpulence": 2.17
+     }
+    },
+    "hauteur_fessier": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.4,
+      "corpulence": 3.6
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.6,
+      "corpulence": 2.72
+     }
+    },
+    "hauteur_braguette": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.3,
+      "corpulence": 3.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.65,
+      "corpulence": 2.63
+     }
+    },
+    "longueur_jupe": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.3,
+      "corpulence": 1.2
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.05,
+      "corpulence": 0.96
+     }
+    },
+    "longueur_pantalon": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.8,
+      "corpulence": 1.8
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.37,
+      "corpulence": 1.38
+     }
+    },
+    "tour_cuisse": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.6,
+      "corpulence": 3.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.65,
+      "corpulence": 2.54
+     }
+    },
+    "hauteur_cuisse": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.5,
+      "corpulence": 0.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.41,
+      "corpulence": 0.37
+     }
+    },
+    "tour_cheville": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.1,
+      "corpulence": 1.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.87,
+      "corpulence": 0.93
+     }
+    }
+   }
+  }
+ },
+ "H": {
+  "2": {
+   "corps_virtuels": 124,
+   "cp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesures": {
+    "tour_cou": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.0,
+      "corpulence": 1.9
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.6,
+      "corpulence": 1.58
+     }
+    },
+    "largeur_epaules": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.9,
+      "corpulence": 4.7
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.87,
+      "corpulence": 3.35
+     }
+    },
+    "longueur_epaule": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.9,
+      "corpulence": 4.7
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.87,
+      "corpulence": 3.35
+     }
+    },
+    "carrure_devant": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.9,
+      "corpulence": 3.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.26,
+      "corpulence": 2.66
+     }
+    },
+    "longueur_manche": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.5,
+      "corpulence": 0.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.38,
+      "corpulence": 0.39
+     }
+    },
+    "tour_biceps": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.3,
+      "corpulence": 2.1
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.72,
+      "corpulence": 1.65
+     }
+    },
+    "tour_poignet": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.6,
+      "corpulence": 0.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.46,
+      "corpulence": 0.42
+     }
+    },
+    "tour_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 6.2,
+      "corpulence": 6.6
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 4.4,
+      "corpulence": 4.67
+     }
+    },
+    "hauteur_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.6,
+      "corpulence": 0.6
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.46,
+      "corpulence": 0.43
+     }
+    },
+    "tour_taille": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 4.0,
+      "corpulence": 4.4
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 3.28,
+      "corpulence": 3.32
+     }
+    },
+    "longueur_devant": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.5,
+      "corpulence": 2.6
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.89,
+      "corpulence": 1.86
+     }
+    },
+    "longueur_dos": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.4,
+      "corpulence": 2.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.84,
+      "corpulence": 1.81
+     }
+    },
+    "tour_bassin": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 4.3,
+      "corpulence": 4.2
+     },
+     "au_metre": {
+      "silhouette": true,
+      "corpulence": true
+     },
+     "erreurs": {
+      "silhouette": 3.53,
+      "corpulence": 3.61
+     }
+    },
+    "hauteur_bassin": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.2,
+      "corpulence": 2.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.79,
+      "corpulence": 1.93
+     }
+    },
+    "hauteur_braguette": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.4,
+      "corpulence": 2.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.94,
+      "corpulence": 2.03
+     }
+    },
+    "longueur_haut": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.8,
+      "corpulence": 3.0
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.05,
+      "corpulence": 2.15
+     }
+    },
+    "longueur_pantalon": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.5,
+      "corpulence": 1.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.31,
+      "corpulence": 1.32
+     }
+    },
+    "tour_cuisse": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.5,
+      "corpulence": 3.4
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.54,
+      "corpulence": 2.53
+     }
+    },
+    "hauteur_cuisse": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.4,
+      "corpulence": 0.4
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.4,
+      "corpulence": 0.39
+     }
+    },
+    "hauteur_genou": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.8,
+      "corpulence": 1.9
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.55,
+      "corpulence": 1.69
+     }
+    },
+    "tour_cheville": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.4,
+      "corpulence": 0.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.31,
+      "corpulence": 0.28
+     }
+    }
+   }
+  },
+  "3": {
+   "corps_virtuels": 124,
+   "cp": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mesures": {
+    "tour_cou": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 1.9,
+      "corpulence": 1.9
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.58,
+      "corpulence": 1.58
+     }
+    },
+    "largeur_epaules": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.3,
+      "corpulence": 4.7
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.56,
+      "corpulence": 3.35
+     }
+    },
+    "longueur_epaule": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 3.3,
+      "corpulence": 4.7
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.56,
+      "corpulence": 3.35
+     }
+    },
+    "carrure_devant": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.6,
+      "corpulence": 3.3
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 2.0,
+      "corpulence": 2.66
+     }
+    },
+    "longueur_manche": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.5,
+      "corpulence": 0.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.37,
+      "corpulence": 0.39
+     }
+    },
+    "tour_biceps": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 2.2,
+      "corpulence": 2.1
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 1.7,
+      "corpulence": 1.65
+     }
+    },
+    "tour_poignet": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 0.6,
+      "corpulence": 0.5
+     },
+     "au_metre": {
+      "silhouette": false,
+      "corpulence": false
+     },
+     "erreurs": {
+      "silhouette": 0.46,
+      "corpulence": 0.42
+     }
+    },
+    "tour_poitrine": {
+     "calcul": "silhouette",
+     "repli": "silhouette",
+     "decalages": {
+      "silhouette": 0.0,
+      "corpulence": 0.0
+     },
+     "marges": {
+      "silhouette": 6.0,
+      "corpulence": 6.6
      },
      "au_metre": {
       "silhouette": true,
@@ -1946,780 +1751,266 @@
      "erreurs": {
       "silhouette": 4.29,
       "corpulence": 4.67
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
-     }
-    },
-    "longueur_haut": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -13.83,
-      "corpulence": -14.57,
-      "directe": -23.0
-     },
-     "marges": {
-      "silhouette": 6.0,
-      "corpulence": 5.9,
-      "directe": 21.3
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 5.66,
-      "corpulence": 5.67,
-      "directe": 15.09
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15,
-      "directe": 7
-     }
-    },
-    "longueur_pantalon": {
-     "calcul": "directe",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -10.24,
-      "corpulence": -10.29,
-      "directe": 0.55
-     },
-     "marges": {
-      "silhouette": 6.3,
-      "corpulence": 6.1,
-      "directe": 8.2
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 5.41,
-      "corpulence": 5.3,
-      "directe": 4.9
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "tour_cuisse": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -4.18,
-      "corpulence": -3.23
-     },
-     "marges": {
-      "silhouette": 3.7,
-      "corpulence": 4.1
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false
-     },
-     "erreurs": {
-      "silhouette": 3.03,
-      "corpulence": 3.44
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
-     }
-    },
-    "hauteur_cuisse": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -1.83,
-      "corpulence": -1.82,
-      "directe": -2.4
-     },
-     "marges": {
-      "silhouette": 4.0,
-      "corpulence": 4.0,
-      "directe": 5.1
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.48,
-      "corpulence": 3.51,
-      "directe": 5.24
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "hauteur_genou": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 0.73,
-      "corpulence": 0.34
-     },
-     "marges": {
-      "silhouette": 6.4,
-      "corpulence": 5.9
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true
-     },
-     "erreurs": {
-      "silhouette": 5.32,
-      "corpulence": 4.77
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12
-     }
-    },
-    "tour_cheville": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -2.22,
-      "corpulence": -2.23,
-      "directe": 2.45
-     },
-     "marges": {
-      "silhouette": 2.3,
-      "corpulence": 2.3,
-      "directe": 2.2
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 1.68,
-      "corpulence": 1.69,
-      "directe": 1.99
-     },
-     "n": {
-      "silhouette": 14,
-      "corpulence": 14,
-      "directe": 8
-     }
-    }
-   }
-  },
-  "3": {
-   "cp": [
-    -0.966,
-    -8.2,
-    -8.301,
-    -1.077,
-    0.898,
-    0.867,
-    2.043,
-    3.038,
-    -1.458,
-    -5.002,
-    -4.183,
-    0.304,
-    -0.32,
-    -1.712,
-    1.732,
-    -1.431
-   ],
-   "mesures": {
-    "tour_cou": {
-     "calcul": "directe",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -1.49,
-      "corpulence": -1.98,
-      "directe": -2.8
-     },
-     "marges": {
-      "silhouette": 1.8,
-      "corpulence": 1.2,
-      "directe": 1.6
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 1.41,
-      "corpulence": 1.21,
-      "directe": 1.19
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "largeur_epaules": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 2.34,
-      "corpulence": 3.14,
-      "directe": 3.85
-     },
-     "marges": {
-      "silhouette": 3.2,
-      "corpulence": 2.5,
-      "directe": 4.0
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 3.01,
-      "corpulence": 2.27,
-      "directe": 3.21
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "longueur_epaule": {
-     "calcul": "corpulence",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -28.1,
-      "corpulence": -28.01,
-      "directe": 0.9
-     },
-     "marges": {
-      "silhouette": 2.6,
-      "corpulence": 1.5,
-      "directe": 1.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.01,
-      "corpulence": 1.06,
-      "directe": 1.69
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15,
-      "directe": 7
-     }
-    },
-    "carrure_devant": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -7.05,
-      "corpulence": -6.12,
-      "directe": -2.9
-     },
-     "marges": {
-      "silhouette": 3.3,
-      "corpulence": 4.4,
-      "directe": 2.9
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.49,
-      "corpulence": 2.87,
-      "directe": 2.76
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "longueur_manche": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 2.01,
-      "corpulence": 2.13,
-      "directe": 1.25
-     },
-     "marges": {
-      "silhouette": 2.0,
-      "corpulence": 1.9,
-      "directe": 2.1
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.27,
-      "corpulence": 2.31,
-      "directe": 2.84
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "tour_biceps": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 0.68,
-      "corpulence": 0.9,
-      "directe": -8.1
-     },
-     "marges": {
-      "silhouette": 3.1,
-      "corpulence": 3.6,
-      "directe": 1.8
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 2.27,
-      "corpulence": 2.8,
-      "directe": 1.49
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15,
-      "directe": 7
-     }
-    },
-    "tour_poignet": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": 2.93,
-      "corpulence": 2.68,
-      "directe": 0.6
-     },
-     "marges": {
-      "silhouette": 1.1,
-      "corpulence": 0.9,
-      "directe": 2.0
-     },
-     "au_metre": {
-      "silhouette": false,
-      "corpulence": false,
-      "directe": false
-     },
-     "erreurs": {
-      "silhouette": 0.93,
-      "corpulence": 0.86,
-      "directe": 1.19
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
-     }
-    },
-    "tour_poitrine": {
-     "calcul": "silhouette",
-     "repli": "silhouette",
-     "decalages": {
-      "silhouette": -11.16,
-      "corpulence": -10.05,
-      "directe": 0.55
-     },
-     "marges": {
-      "silhouette": 5.7,
-      "corpulence": 5.7,
-      "directe": 6.9
-     },
-     "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
-     },
-     "erreurs": {
-      "silhouette": 3.77,
-      "corpulence": 3.76,
-      "directe": 5.03
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
      }
     },
     "hauteur_poitrine": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": 1.29,
-      "corpulence": 1.09
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 3.1,
-      "corpulence": 3.2
+      "silhouette": 0.6,
+      "corpulence": 0.6
      },
      "au_metre": {
       "silhouette": false,
       "corpulence": false
      },
      "erreurs": {
-      "silhouette": 2.65,
-      "corpulence": 2.61
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12
+      "silhouette": 0.46,
+      "corpulence": 0.43
      }
     },
     "tour_taille": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -3.71,
-      "corpulence": -3.65,
-      "directe": -2.1
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 2.4,
-      "corpulence": 3.3,
-      "directe": 4.8
+      "silhouette": 3.8,
+      "corpulence": 4.4
      },
      "au_metre": {
       "silhouette": false,
-      "corpulence": false,
-      "directe": true
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 2.42,
-      "corpulence": 2.69,
-      "directe": 5.2
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
+      "silhouette": 3.1,
+      "corpulence": 3.32
      }
     },
     "longueur_devant": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -4.19,
-      "corpulence": -3.75,
-      "directe": -2.1
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 2.5,
-      "corpulence": 3.2,
-      "directe": 6.8
+      "silhouette": 2.4,
+      "corpulence": 2.6
      },
      "au_metre": {
       "silhouette": false,
-      "corpulence": false,
-      "directe": true
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 2.18,
-      "corpulence": 2.69,
-      "directe": 6.67
-     },
-     "n": {
-      "silhouette": 13,
-      "corpulence": 13,
-      "directe": 6
+      "silhouette": 1.83,
+      "corpulence": 1.86
      }
     },
     "longueur_dos": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": 7.27,
-      "corpulence": 7.15,
-      "directe": -5.7
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 3.7,
-      "corpulence": 3.7,
-      "directe": 5.0
+      "silhouette": 2.3,
+      "corpulence": 2.3
      },
      "au_metre": {
       "silhouette": false,
-      "corpulence": false,
-      "directe": true
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 3.28,
-      "corpulence": 3.13,
-      "directe": 4.58
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12,
-      "directe": 6
+      "silhouette": 1.8,
+      "corpulence": 1.81
      }
     },
     "tour_bassin": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -3.48,
-      "corpulence": -4.24,
-      "directe": -1.75
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 7.6,
-      "corpulence": 7.0,
-      "directe": 9.0
+      "silhouette": 4.4,
+      "corpulence": 4.2
      },
      "au_metre": {
       "silhouette": true,
-      "corpulence": true,
-      "directe": true
+      "corpulence": true
      },
      "erreurs": {
-      "silhouette": 4.46,
-      "corpulence": 4.46,
-      "directe": 7.0
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
+      "silhouette": 3.55,
+      "corpulence": 3.61
      }
     },
     "hauteur_bassin": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": 7.44,
-      "corpulence": 6.77
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 2.2,
-      "corpulence": 2.2
+      "silhouette": 2.0,
+      "corpulence": 2.5
      },
      "au_metre": {
       "silhouette": false,
       "corpulence": false
      },
      "erreurs": {
-      "silhouette": 3.01,
-      "corpulence": 2.58
-     },
-     "n": {
-      "silhouette": 6,
-      "corpulence": 6
+      "silhouette": 1.72,
+      "corpulence": 1.93
      }
     },
     "hauteur_braguette": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -7.34,
-      "corpulence": -7.89
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 5.9,
-      "corpulence": 6.0
+      "silhouette": 2.3,
+      "corpulence": 2.5
      },
      "au_metre": {
-      "silhouette": true,
-      "corpulence": true
+      "silhouette": false,
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 4.22,
-      "corpulence": 4.67
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
+      "silhouette": 1.93,
+      "corpulence": 2.03
      }
     },
     "longueur_haut": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -13.72,
-      "corpulence": -14.57,
-      "directe": -23.0
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 5.6,
-      "corpulence": 5.9,
-      "directe": 21.3
+      "silhouette": 2.7,
+      "corpulence": 3.0
      },
      "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
+      "silhouette": false,
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 5.77,
-      "corpulence": 5.67,
-      "directe": 15.09
-     },
-     "n": {
-      "silhouette": 15,
-      "corpulence": 15,
-      "directe": 7
+      "silhouette": 2.04,
+      "corpulence": 2.15
      }
     },
     "longueur_pantalon": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -10.2,
-      "corpulence": -10.29,
-      "directe": 0.55
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 6.3,
-      "corpulence": 6.1,
-      "directe": 8.2
+      "silhouette": 1.5,
+      "corpulence": 1.5
      },
      "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
+      "silhouette": false,
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 5.38,
-      "corpulence": 5.3,
-      "directe": 4.9
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
+      "silhouette": 1.31,
+      "corpulence": 1.32
      }
     },
     "tour_cuisse": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -4.8,
-      "corpulence": -3.23
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 4.2,
-      "corpulence": 4.1
+      "silhouette": 3.3,
+      "corpulence": 3.4
      },
      "au_metre": {
-      "silhouette": true,
+      "silhouette": false,
       "corpulence": false
      },
      "erreurs": {
-      "silhouette": 3.79,
-      "corpulence": 3.44
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16
+      "silhouette": 2.47,
+      "corpulence": 2.53
      }
     },
     "hauteur_cuisse": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -1.84,
-      "corpulence": -1.82,
-      "directe": -2.4
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 4.0,
-      "corpulence": 4.0,
-      "directe": 5.1
+      "silhouette": 0.4,
+      "corpulence": 0.4
      },
      "au_metre": {
-      "silhouette": true,
-      "corpulence": true,
-      "directe": true
+      "silhouette": false,
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 3.52,
-      "corpulence": 3.51,
-      "directe": 5.24
-     },
-     "n": {
-      "silhouette": 16,
-      "corpulence": 16,
-      "directe": 8
+      "silhouette": 0.4,
+      "corpulence": 0.39
      }
     },
     "hauteur_genou": {
-     "calcul": "corpulence",
+     "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": 0.97,
-      "corpulence": 0.34
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 6.4,
-      "corpulence": 5.9
+      "silhouette": 1.8,
+      "corpulence": 1.9
      },
      "au_metre": {
-      "silhouette": true,
-      "corpulence": true
+      "silhouette": false,
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 5.38,
-      "corpulence": 4.77
-     },
-     "n": {
-      "silhouette": 12,
-      "corpulence": 12
+      "silhouette": 1.5,
+      "corpulence": 1.69
      }
     },
     "tour_cheville": {
      "calcul": "silhouette",
      "repli": "silhouette",
      "decalages": {
-      "silhouette": -2.2,
-      "corpulence": -2.23,
-      "directe": 2.45
+      "silhouette": 0.0,
+      "corpulence": 0.0
      },
      "marges": {
-      "silhouette": 2.2,
-      "corpulence": 2.3,
-      "directe": 2.2
+      "silhouette": 0.4,
+      "corpulence": 0.3
      },
      "au_metre": {
       "silhouette": false,
-      "corpulence": false,
-      "directe": false
+      "corpulence": false
      },
      "erreurs": {
-      "silhouette": 1.68,
-      "corpulence": 1.69,
-      "directe": 1.99
-     },
-     "n": {
-      "silhouette": 14,
-      "corpulence": 14,
-      "directe": 8
+      "silhouette": 0.31,
+      "corpulence": 0.28
      }
     }
    }
